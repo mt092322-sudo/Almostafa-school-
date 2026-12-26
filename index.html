@@ -10,9 +10,9 @@
 body{margin:0;color:#102a56;padding-bottom:96px;min-height:100vh;
 background:linear-gradient(180deg,#fdf6e3 0,#f7ecd2 40%,#f4f6f9 100%)}
 .wm{position:fixed;top:50%;right:50%;transform:translate(50%,-50%);
-width:min(92vw,480px);opacity:.10;pointer-events:none;z-index:0;
+width:min(92vw,480px);opacity:.10;pointer-events:none;
 mix-blend-mode:multiply}
-.wrap{max-width:520px;margin:auto;padding:18px;position:relative;z-index:1}
+.wrap{max-width:520px;margin:auto;padding:18px;position:relative}
 .logo{width:58px;height:58px;object-fit:contain;flex-shrink:0;
 mix-blend-mode:multiply}
 .big{width:200px;height:200px;display:block;margin:10px auto 2px;
@@ -94,7 +94,7 @@ box-shadow:0 8px 20px #102a5644}
 <button onclick="go(3)"><i>💰</i>الأقساط</button>
 <button onclick="go(4)"><i>✉️</i>الإشعارات</button>
 </nav>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 firebase.initializeApp({
