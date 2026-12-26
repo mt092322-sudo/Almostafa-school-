@@ -10,11 +10,12 @@
 body{margin:0;color:#102a56;padding-bottom:96px;min-height:100vh;
 background:linear-gradient(180deg,#fdf6e3 0,#f7ecd2 40%,#f4f6f9 100%)}
 .wm{position:fixed;top:50%;right:50%;transform:translate(50%,-50%);
-width:min(88vw,460px);opacity:.09;pointer-events:none;z-index:0}
+width:min(92vw,480px);opacity:.10;pointer-events:none;z-index:0;
+mix-blend-mode:multiply}
 .wrap{max-width:520px;margin:auto;padding:18px;position:relative;z-index:1}
 .logo{width:58px;height:58px;object-fit:contain;flex-shrink:0;
-filter:drop-shadow(0 6px 14px #102a5644)}
-.big{width:190px;height:190px;display:block;margin:14px auto 6px;
+mix-blend-mode:multiply}
+.big{width:200px;height:200px;display:block;margin:10px auto 2px;
 animation:float 2.6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 h2{text-align:center;margin:10px 0 4px;font-weight:900;font-size:27px;color:#0a1e40}
@@ -60,16 +61,16 @@ box-shadow:0 8px 20px #102a5644}
 .logout{background:none;color:#a08c5f;box-shadow:none}
 .green{color:#15803d}.red{color:#b91c1c}
 </style></head><body>
-<img class="wm" src="logo.png" alt="">
+<img class="wm" src="Logo.jpg" alt="">
 <div class="wrap">
-<div id="loginBox"><img class="logo big" src="logo.png" alt="شعار المدرسة">
+<div id="loginBox"><img class="logo big" src="Logo.jpg" alt="شعار المدرسة">
 <h2>مدارس المصطفى الخاصة</h2><p class="sub">✦ بوابة ولي الأمر ✦</p>
 <div class="card">
 <input id="codeInput" placeholder="الكود السري" inputmode="numeric">
 <button onclick="doLogin()">دخول</button><p id="msg"></p>
 </div></div>
 <div id="app">
-<div class="top"><img class="logo" src="logo.png" alt="">
+<div class="top"><img class="logo" src="Logo.jpg" alt="">
 <div><b>مدارس المصطفى الخاصة</b><span id="who"></span></div></div>
 <div class="page active" id="page-home">
 <div class="hero"><p id="dateText"></p><b id="hello"></b></div>
