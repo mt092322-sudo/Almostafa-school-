@@ -49,6 +49,9 @@ border:2px solid #b08d57;box-shadow:0 14px 32px #102a5555}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #e8dcc0}
 .row:last-child{border-bottom:0}
 .row span{color:#a08c5f;font-size:13px;display:block;font-weight:700}
+.num{flex:0 0 34px;height:34px;border-radius:50%;display:flex;
+align-items:center;justify-content:center;font-weight:900;color:#0a1e40;
+background:linear-gradient(135deg,#e8c87a,#b08d57);margin-left:10px}
 .page{display:none}.page.active{display:block;animation:fade .35s}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
 nav{position:fixed;bottom:12px;right:12px;left:12px;max-width:496px;margin:auto;
@@ -88,6 +91,7 @@ border:2px solid #b08d57;border-radius:18px;background:#000}
 <div class="page active" id="page-home">
 <div class="hero"><p id="dateText"></p><b id="hello"></b></div>
 <div class="sec">✅ حضور اليوم</div><div class="card" id="attBox"></div>
+<div class="sec">📖 حصص اليوم الدراسي</div><div class="card" id="dailyBox"></div>
 <div class="sec">📣 آخر إشعار</div><div class="card" id="noticeBox"></div>
 </div>
 <div class="page" id="page-lessons"><div class="sec">📚 الحصص</div>
@@ -158,7 +162,7 @@ el("playerFrame").src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&
 el("player").style.display="flex";}
 function closePlayer(){
 el("playerFrame").src="";el("player").style.display="none";}
-function loadAll(){loadAtt();loadLessons();loadGrades();loadFees();loadNotices();}
+function loadAll(){loadAtt();loadDaily();loadLessons();loadGrades();loadFees();loadNotices();}
 function loadAtt(){var box=el("attBox");box.innerHTML="";
 db.collection("attendance").doc(today()+"-"+me.cls).get().then(function(doc){
 if(!doc.exists){row(box,"لسه ما اتسجل حضور اليوم");return;}
@@ -166,6 +170,19 @@ var rec=doc.data().records||{};
 if(rec[me.id]===undefined){row(box,"لسه ما اتسجل حضور اليوم");return;}
 var r=row(box,rec[me.id]?"حاضر اليوم ✓":"غائب اليوم",today());
 r.firstChild.firstChild.className=rec[me.id]?"green":"red";
+}).catch(function(){row(box,"حصلت مشكلة");});}
+function loadDaily(){var box=el("dailyBox");box.innerHTML="";
+db.collection("dailyLessons").doc(today()+"-"+me.cls).get().then(function(doc){
+var items=doc.exists?(doc.data().items||[]):[];
+if(!items.length){row(box,"لسه ما اتسجلت حصص اليوم");return;}
+items.forEach(function(x,i){
+var r=document.createElement("div");r.className="row";
+var n=document.createElement("div");n.className="num";n.textContent=i+1;
+var d=document.createElement("div");d.style.flex="1";
+var b=document.createElement("b");b.textContent=x.subject;
+var s=document.createElement("span");s.textContent=x.title;
+d.appendChild(b);d.appendChild(s);
+r.appendChild(n);r.appendChild(d);box.appendChild(r);});
 }).catch(function(){row(box,"حصلت مشكلة");});}
 function loadLessons(){var box=el("lessonsBox");box.innerHTML="";
 db.collection("lessons").get().then(function(snap){
