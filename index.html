@@ -9,17 +9,17 @@
 *{box-sizing:border-box;font-family:"Tajawal",sans-serif}
 body{margin:0;color:#102a56;padding-bottom:96px;min-height:100vh;
 background:linear-gradient(180deg,#fdf6e3 0,#f7ecd2 40%,#f4f6f9 100%)}
-.wrap{max-width:520px;margin:auto;padding:18px}
-.emblem{width:52px;height:52px;border-radius:18px;color:#e8c87a;
-background:linear-gradient(135deg,#0a1e40,#102a56 60%,#1d3f73);
-border:3px solid #b08d57;display:flex;align-items:center;justify-content:center;
-font-size:26px;font-weight:900;flex-shrink:0;box-shadow:0 8px 20px #102a5644}
-.big{width:124px;height:124px;font-size:60px;margin:22px auto 14px;border-radius:38px;
+.wm{position:fixed;top:50%;right:50%;transform:translate(50%,-50%);
+width:min(88vw,460px);opacity:.09;pointer-events:none;z-index:0}
+.wrap{max-width:520px;margin:auto;padding:18px;position:relative;z-index:1}
+.logo{width:58px;height:58px;object-fit:contain;flex-shrink:0;
+filter:drop-shadow(0 6px 14px #102a5644)}
+.big{width:190px;height:190px;display:block;margin:14px auto 6px;
 animation:float 2.6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 h2{text-align:center;margin:10px 0 4px;font-weight:900;font-size:27px;color:#0a1e40}
 .sub{text-align:center;color:#b08d57;margin:0 0 20px;font-weight:800}
-.card{background:#ffffffee;border-radius:24px;padding:18px;margin:12px 0;
+.card{background:#ffffffd9;border-radius:24px;padding:18px;margin:12px 0;
 box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
 input,button{width:100%;padding:15px;margin:7px 0;border-radius:16px;font-size:16px;font-family:inherit}
 input{border:2px solid #d9c48f;background:#fdf6e3;text-align:center;
@@ -59,15 +59,17 @@ background:linear-gradient(135deg,#e8c87a,#b08d57);box-shadow:0 8px 20px #b08d57
 box-shadow:0 8px 20px #102a5644}
 .logout{background:none;color:#a08c5f;box-shadow:none}
 .green{color:#15803d}.red{color:#b91c1c}
-</style></head><body><div class="wrap">
-<div id="loginBox"><div class="emblem big">م</div>
+</style></head><body>
+<img class="wm" src="logo.png" alt="">
+<div class="wrap">
+<div id="loginBox"><img class="logo big" src="logo.png" alt="شعار المدرسة">
 <h2>مدارس المصطفى الخاصة</h2><p class="sub">✦ بوابة ولي الأمر ✦</p>
 <div class="card">
 <input id="codeInput" placeholder="الكود السري" inputmode="numeric">
 <button onclick="doLogin()">دخول</button><p id="msg"></p>
 </div></div>
 <div id="app">
-<div class="top"><div class="emblem">م</div>
+<div class="top"><img class="logo" src="logo.png" alt="">
 <div><b>مدارس المصطفى الخاصة</b><span id="who"></span></div></div>
 <div class="page active" id="page-home">
 <div class="hero"><p id="dateText"></p><b id="hello"></b></div>
@@ -91,7 +93,7 @@ box-shadow:0 8px 20px #102a5644}
 <button onclick="go(3)"><i>💰</i>الأقساط</button>
 <button onclick="go(4)"><i>✉️</i>الإشعارات</button>
 </nav>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 firebase.initializeApp({
