@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حصص اليوم - مدارس المصطفى</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:"Tajawal",sans-serif}
+body{margin:0;color:#102a56;min-height:100vh;
+background:linear-gradient(180deg,#fdf6e3,#f7ecd2 40%,#f4f6f9)}
+.wm{position:fixed;top:50%;right:50%;transform:translate(50%,-50%);
+width:min(92vw,480px);opacity:.10;pointer-events:none;
+mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
+.wrap{max-width:520px;margin:auto;padding:18px;position:relative}
+.logo{width:120px;height:120px;object-fit:contain;display:block;margin:6px auto 0;
+mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
+h2{text-align:center;margin:6px 0 4px;font-weight:900;color:#0a1e40}
+.motto{text-align:center;margin:0 auto 18px;width:fit-content;
+padding:7px 20px;border-radius:999px;font-weight:900;color:#e8c87a;
+background:linear-gradient(135deg,#0a1e40,#1d3f73);border:1.5px solid #b08d57}
+.motto span{color:#fff}
+.card{background:#ffffffd9;border-radius:24px;padding:18px;margin:12px 0;
+box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
+label{font-weight:800;color:#a08c5f;font-size:14px}
+select,input,button{width:100%;padding:14px;margin:6px 0 12px;
+border-radius:16px;font-size:16px;font-family:inherit}
+select,input{border:2px solid #d9c48f;background:#fdf6e3;color:#102a56;font-weight:700}
+select:focus,input:focus{outline:none;border-color:#b08d57;background:#fff}
+button{border:0;font-weight:800;cursor:pointer;color:#0a1e40;
+background:linear-gradient(135deg,#e8c87a,#b08d57);box-shadow:0 8px 20px #b08d5744}
+.add{background:linear-gradient(135deg,#1d3f73,#102a56);color:#e8c87a}
+.line{display:flex;gap:8px;align-items:start}
+.line select{flex:0 0 38%}.line input{flex:1}
+.del{flex:0 0 46px;padding:14px 0;background:#fee2e2;color:#b91c1c;box-shadow:none}
+#msg{text-align:center;font-weight:800;min-height:24px}
+</style></head><body>
+<img class="wm" src="Logo.jpg" alt="">
+<div class="wrap">
+<img class="logo" src="Logo.jpg" alt="">
+<h2>📖 حصص اليوم الدراسي</h2>
+<p class="motto"><span>انضباط</span> ✦ <span>دقة</span> ✦ <span>تميز</span></p>
+<div class="card">
+<label>الصف</label>
+<select id="cls" onchange="loadDay()">
+<option value="6">الصف السادس</option>
+<option value="9">الثالث متوسط</option>
+</select>
+<label>التاريخ</label>
+<input type="date" id="date" onchange="loadDay()">
+<div id="lines"></div>
+<button class="add" onclick="addLine()">+ إضافة حصة</button>
+<button onclick="saveDay()">حفظ حصص اليوم ✓</button>
+<p id="msg"></p>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",
+authDomain:"almostafa-school-8f7a5.firebaseapp.com",
+projectId:"almostafa-school-8f7a5",
+appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
+var db=firebase.firestore();
+var subjects=["القرآن الكريم","التربية الإسلامية","اللغة العربية","اللغة الإنجليزية",
+"الرياضيات","العلوم","الجغرافيا","التاريخ","الحاسوب","التربية الفنية"];
+function el(id){return document.getElementById(id);}
+el("date").value=new Date().toISOString().slice(0,10);
+function addLine(subject,title){
+var d=document.createElement("div");d.className="line";
+var s=document.createElement("select");s.className="subj";
+subjects.forEach(function(x){var o=document.createElement("option");
+o.textContent=x;s.appendChild(o);});
+if(subject){s.value=subject;}
+var i=document.createElement("input");i.className="ttl";
+i.placeholder="عنوان الدرس";i.value=title||"";
+var b=document.createElement("button");b.className="del";b.textContent="✕";
+b.onclick=function(){d.remove();};
+d.appendChild(s);d.appendChild(i);d.appendChild(b);
+el("lines").appendChild(d);}
+function docId(){return el("date").value+"-"+el("cls").value;}
+function loadDay(){
+el("lines").innerHTML="";el("msg").textContent="جاري التحميل...";
+db.collection("dailyLessons").doc(docId()).get().then(function(doc){
+el("msg").textContent="";
+var items=doc.exists?(doc.data().items||[]):[];
+if(!items.length){addLine();addLine();addLine();return;}
+items.forEach(function(x){addLine(x.subject,x.title);});
+}).catch(function(){el("msg").textContent="حصلت مشكلة";});}
+function saveDay(){
+var items=[],subs=document.querySelectorAll(".subj"),
+ttls=document.querySelectorAll(".ttl");
+for(var i=0;i<subs.length;i++){
+if(ttls[i].value.trim()){
+items.push({subject:subs[i].value,title:ttls[i].value.trim()});}}
+if(!items.length){el("msg").textContent="اكتب عنوان درس واحد على الأقل";return;}
+el("msg").textContent="جاري الحفظ...";
+db.collection("dailyLessons").doc(docId()).set({
+date:el("date").value,cls:parseInt(el("cls").value),items:items
+}).then(function(){
+el("msg").textContent="اتحفظت "+items.length+" حصة ✓";
+}).catch(function(){el("msg").textContent="حصلت مشكلة، جرب تاني";});}
+loadDay();
+</script>
+</body>
+</html>
