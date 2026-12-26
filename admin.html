@@ -11,23 +11,19 @@ body{margin:0;background:#f4f6f9;color:#102a56;padding-bottom:86px}
 .wrap{max-width:520px;margin:auto;padding:18px}
 .emblem{width:52px;height:52px;border-radius:50%;background:#102a56;color:#d9b878;border:3px solid #b08d57;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0}
 .big{width:118px;height:118px;font-size:56px;margin:16px auto}
-h2{text-align:center;margin:10px 0 4px}
-.sub{text-align:center;color:#8a94a6;margin:0 0 20px}
+h2{text-align:center;margin:10px 0 4px}.sub{text-align:center;color:#8a94a6;margin:0 0 20px}
 .card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 22px #102a5610}
 input,select,textarea,button{width:100%;padding:14px;margin:7px 0;border-radius:14px;font-size:16px;font-family:inherit}
 input,select,textarea{border:1.5px solid #dde3ec;background:#fbfcfe}
 button{background:#102a56;color:#fff;border:0;font-weight:700;cursor:pointer}
-#msg{color:#dc5050;text-align:center;min-height:22px}
-#app{display:none}
+#msg{color:#dc5050;text-align:center;min-height:22px}#app{display:none}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .top span{color:#b08d57;font-size:13px;display:block}
 .hero{background:#102a56;color:#fff;border-radius:22px;padding:22px;margin:14px 0}
-.hero p{margin:0;color:#c6d2e6}
-.hero b{font-size:22px}
+.hero p{margin:0;color:#c6d2e6}.hero b{font-size:22px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{background:#fff;border-radius:16px;padding:15px 4px;text-align:center}
-.stat b{font-size:24px;display:block}
-.stat span{color:#8a94a6;font-size:13px}
+.stat b{font-size:24px;display:block}.stat span{color:#8a94a6;font-size:13px}
 .green{color:#2ea05a}.red{color:#dc5050}
 .sec{font-weight:800;margin:20px 2px 4px;font-size:17px}
 .classes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -35,38 +31,27 @@ button{background:#102a56;color:#fff;border:0;font-weight:700;cursor:pointer}
 .classes button.active{background:#102a56;color:#fff}
 .row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #eef1f5}
 .toggle{width:auto;padding:8px 22px;border-radius:99px;margin:0}
-.present{background:#e8f5ee;color:#2ea05a}
-.absent{background:#fdecec;color:#dc5050}
+.present{background:#e8f5ee;color:#2ea05a}.absent{background:#fdecec;color:#dc5050}
 .grade{width:90px;text-align:center;padding:9px;margin:0}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:none;justify-content:space-around;padding:10px 2px 14px;box-shadow:0 -4px 20px #102a5614;z-index:6}
 nav button{background:none;color:#8a94a6;width:auto;margin:0;padding:6px 7px;font-size:12px}
 nav button.active{color:#102a56;background:#eef2f8}
 nav i{display:block;font-style:normal;font-size:19px}
 #toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(90px);background:#102a56;color:#fff;padding:13px 24px;border-radius:99px;font-weight:700;transition:.4s;z-index:9}
-#toast.show{transform:translateX(50%)}
-.logout{background:none;color:#8a94a6}
+#toast.show{transform:translateX(50%)}.logout{background:none;color:#8a94a6}
 .lessonRow{padding:11px 0;border-bottom:1px solid #eef1f5}
-.lessonRow:last-child{border:0}
 .lessonRow span{color:#8a94a6;font-size:13px;display:block}
 .del{width:auto;padding:7px 18px;margin:6px 0 0;background:#fdecec;color:#dc5050;font-size:14px}
 label{font-size:14px;color:#8a94a6;display:block;margin-top:8px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<div id="loginBox">
-<div class="emblem big">م</div>
-<h2>مدارس المصطفى الخاصة</h2>
-<p class="sub">لوحة تحكم المدير</p>
+</style></head><body><div class="wrap">
+<div id="loginBox"><div class="emblem big">م</div>
+<h2>مدارس المصطفى الخاصة</h2><p class="sub">لوحة تحكم المدير</p>
 <div class="card">
 <input id="phoneInput" placeholder="إيميل المدير" inputmode="email">
 <input id="codeInput" placeholder="كلمة السر" type="password">
-<button onclick="doLogin()">دخول</button>
-<p id="msg"></p>
-</div>
-</div>
+<button onclick="doLogin()">دخول</button><p id="msg"></p>
+</div></div>
 <div id="app">
 <div class="top"><div class="emblem">م</div>
 <div><b>مدارس المصطفى الخاصة</b><span>لوحة تحكم المدير</span></div></div>
@@ -76,92 +61,25 @@ label{font-size:14px;color:#8a94a6;display:block;margin-top:8px}
 <div class="stat"><b id="totalCount">0</b><span>طالب</span></div>
 <div class="stat"><b class="green" id="pc">0</b><span>حاضر اليوم</span></div>
 <div class="stat"><b class="red" id="ac">0</b><span>غائب اليوم</span></div>
-</div>
-<div class="sec">بحث سريع عن طالب</div>
+</div><div class="sec">بحث سريع عن طالب</div>
 <input id="search" placeholder="اكتب اسم الطالب" oninput="render()">
-<div class="card" id="searchList"></div>
-</div>
-<div class="page" id="page-att">
-<div class="sec">اختر الصف</div>
+<div class="card" id="searchList"></div></div>
+<div class="page" id="page-att"><div class="sec">اختر الصف</div>
 <div class="classes">
 <button id="btn6" onclick="pick(6)">الصف السادس</button>
 <button id="btn9" class="active" onclick="pick(9)">الثالث متوسط</button>
-</div>
-<div class="sec">حضور اليوم</div>
+</div><div class="sec">حضور اليوم</div>
 <div class="card" id="attList"></div>
-<button onclick="saveAll(1)">حفظ الحضور</button>
-</div>
-<div class="page" id="page-grades">
-<div class="sec">اختر الصف</div>
+<button onclick="saveAll(1)">حفظ الحضور</button></div>
+<div class="page" id="page-grades"><div class="sec">اختر الصف</div>
 <div class="classes">
 <button id="gbtn6" onclick="pickGrades(6)">الصف السادس</button>
 <button id="gbtn9" class="active" onclick="pickGrades(9)">الثالث متوسط</button>
-</div>
-<div class="sec" id="gradesTitle">درجات الثالث متوسط</div>
-<div class="card">
-<select id="subject" onchange="render()">
+</div><div class="sec" id="gradesTitle">درجات الثالث متوسط</div>
+<div class="card"><select id="subject" onchange="render()">
 <option>الجغرافيا</option><option>الرياضيات</option><option>العربي</option><option>الإنجليزي</option><option>العلوم</option>
-</select>
-<div id="gradeList"></div>
-</div>
-<button onclick="saveAll(2)">حفظ الدرجات</button>
-</div>
-<div class="page" id="page-lessons">
-<div class="sec">إضافة حصة جديدة</div>
-<div class="card">
-<input id="lessonTitle" placeholder="عنوان الحصة، مثال: درس الكسور">
-<label>المادة</label>
-<select id="lessonSubject">
-<option>الجغرافيا</option><option>الرياضيات</option><option>العربي</option><option>الإنجليزي</option><option>العلوم</option>
-</select>
-<label>الصف</label>
-<select id="lessonCls">
-<option value="6">الصف السادس</option>
-<option value="9">الثالث متوسط</option>
-<option value="0">الصفين معاً</option>
-</select>
-<label>النوع</label>
-<select id="lessonType" onchange="toggleWhen()">
-<option value="live">مباشرة (Google Meet)</option>
-<option value="recorded">مسجلة (يوتيوب)</option>
-</select>
-<input id="lessonLink" placeholder="الصق الرابط هنا" dir="ltr">
-<div id="whenBox">
-<label>موعد الحصة المباشرة</label>
-<input id="lessonWhen" type="datetime-local">
-</div>
-<button onclick="addLesson()">نشر الحصة</button>
-</div>
-<div class="sec">الحصص المنشورة</div>
-<div class="card" id="lessonsAdmin"></div>
-</div>
-<div class="page" id="page-fees">
-<div class="sec">تسجيل قسط مدفوع</div>
-<div class="card">
-<select id="feeStudent"></select>
-<input id="feeAmount" placeholder="المبلغ المدفوع" inputmode="numeric">
-<button onclick="saveFee()">تسجيل الدفع</button>
-</div>
-</div>
-<div class="page" id="page-notice">
-<div class="sec">إرسال إشعار</div>
-<div class="card">
-<textarea id="noticeText" rows="4" placeholder="اكتب نص الإشعار"></textarea>
-<button onclick="sendNotice()">إرسال الإشعار</button>
-</div>
-<button class="logout" onclick="doLogout()">تسجيل خروج</button>
-</div>
-</div>
-</div>
-<nav id="nav">
-<button class="active" onclick="go(0)"><i>⌂</i>الرئيسية</button>
-<button onclick="go(1)"><i>✓</i>الحضور</button>
-<button onclick="go(2)"><i>✎</i>الدرجات</button>
-<button onclick="go(3)"><i>▶</i>الحصص</button>
-<button onclick="go(4)"><i>◉</i>الأقساط</button>
-<button onclick="go(5)"><i>✉</i>الإشعارات</button>
-</nav>
-<div id="toast"></div>
+</select><div id="gradeList"></div></div>
+<button onclick="saveAll(2)">حفظ الدرجات</button></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -170,150 +88,117 @@ firebase.initializeApp({
 apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",
 authDomain:"almostafa-school-8f7a5.firebaseapp.com",
 projectId:"almostafa-school-8f7a5",
-appId:"1:443745387511:web:e9669962e5d1753a77a4f2"
-});
-var db = firebase.firestore();
-var students = [], cls = 9, gcls = 9, att = {}, grades = {};
-var pages = ["page-home","page-att","page-grades","page-lessons","page-fees","page-notice"];
-function el(id){ return document.getElementById(id); }
-el("dateText").textContent = new Date().toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"});
+appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
+var db=firebase.firestore();
+var students=[],cls=9,gcls=9,att={},grades={};
+var pages=["page-home","page-att","page-grades","page-lessons","page-fees","page-notice"];
+function el(id){return document.getElementById(id);}
+el("dateText").textContent=new Date().toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"});
 function doLogin(){
-  var p = el("phoneInput").value.trim();
-  var c = el("codeInput").value.trim();
-  el("msg").textContent = "جاري الدخول...";
-  firebase.auth().signInWithEmailAndPassword(p, c)
-  .then(function(){
-    el("loginBox").style.display = "none";
-    el("app").style.display = "block";
-    el("nav").style.display = "flex";
-    loadStudents(); loadLessonsAdmin();
-  })
-  .catch(function(){ el("msg").textContent = "الإيميل أو كلمة السر غلط"; });
-}
-function doLogout(){ firebase.auth().signOut().then(function(){ location.reload(); }); }
-function loadStudents(){
-  db.collection("students").get().then(function(snap){
-    students = [];
-    snap.forEach(function(doc){ var s = doc.data(); s.id = doc.id; students.push(s); });
-    render();
-  }).catch(function(){ toast(5); });
-}
-function byClass(c){ return students.filter(function(s){ return s.cls === c; }); }
-function go(n){
-  pages.forEach(function(id,i){ el(id).classList.toggle("active", i === n); });
-  var btns = el("nav").children;
-  for(var i = 0; i < btns.length; i++){ btns[i].classList.toggle("active", i === n); }
-  window.scrollTo(0,0);
-}
-function pick(n){
-  cls = n;
-  el("btn6").classList.toggle("active", n === 6);
-  el("btn9").classList.toggle("active", n === 9);
-  render();
-}
-function pickGrades(n){
-  gcls = n;
-  el("gbtn6").classList.toggle("active", n === 6);
-  el("gbtn9").classList.toggle("active", n === 9);
-  el("gradesTitle").textContent = n === 6 ? "درجات الصف السادس" : "درجات الثالث متوسط";
-  render();
-}
-  function row(name, note){
-  var r = document.createElement("div"); r.className = "row";
-  var s = document.createElement("span"); s.textContent = name; r.appendChild(s);
-  if(note){ var b = document.createElement("b"); b.textContent = note; r.appendChild(b); }
-  return r;
-}
-function className(c){ return c === 6 ? "سادس" : (c === 0 ? "الصفين" : "ثالث متوسط"); }
+var p=el("phoneInput").value.trim(),c=el("codeInput").value.trim();
+el("msg").textContent="جاري الدخول...";
+firebase.auth().signInWithEmailAndPassword(p,c).then(function(){
+el("loginBox").style.display="none";el("app").style.display="block";
+el("nav").style.display="flex";loadStudents();loadLessonsAdmin();
+}).catch(function(e){el("msg").textContent="الإيميل أو كلمة السر غلط";});}
+function doLogout(){firebase.auth().signOut().then(function(){location.reload();});}
+function loadStudents(){db.collection("students").get().then(function(snap){
+students=[];snap.forEach(function(doc){var s=doc.data();s.id=doc.id;students.push(s);});
+render();}).catch(function(){toast(5);});}
+function byClass(c){return students.filter(function(s){return s.cls===c;});}
+function go(n){pages.forEach(function(id,i){el(id).classList.toggle("active",i===n);});
+var b=el("nav").children;for(var i=0;i<b.length;i++){b[i].classList.toggle("active",i===n);}
+window.scrollTo(0,0);}
+function pick(n){cls=n;el("btn6").classList.toggle("active",n===6);
+el("btn9").classList.toggle("active",n===9);render();}
+function pickGrades(n){gcls=n;el("gbtn6").classList.toggle("active",n===6);
+el("gbtn9").classList.toggle("active",n===9);
+el("gradesTitle").textContent=n===6?"درجات الصف السادس":"درجات الثالث متوسط";render();}
+function row(name,note){var r=document.createElement("div");r.className="row";
+var s=document.createElement("span");s.textContent=name;r.appendChild(s);
+if(note){var b=document.createElement("b");b.textContent=note;r.appendChild(b);}return r;}
+function className(c){return c===6?"سادس":(c===0?"الصفين":"ثالث متوسط");}
 function render(){
-  var a = el("attList"), g = el("gradeList"), f = el("feeStudent"), s = el("searchList");
-  a.innerHTML = ""; g.innerHTML = ""; f.innerHTML = ""; s.innerHTML = "";
-  byClass(cls).forEach(function(st){
-    if(att[st.id] === undefined){ att[st.id] = true; }
-    var r = row(st.name);
-    var b = document.createElement("button");
-    if(att[st.id]){ b.className = "toggle present"; b.textContent = "حاضر"; }
-    else { b.className = "toggle absent"; b.textContent = "غائب"; }
-    b.onclick = function(){ att[st.id] = !att[st.id]; render(); };
-    r.appendChild(b); a.appendChild(r);
-  });
-  var subject = el("subject").value;
-  byClass(gcls).forEach(function(st){
-    var key = gcls + "-" + subject + "-" + st.id;
-    var gr = row(st.name);
-    var inp = document.createElement("input");
-    inp.className = "grade"; inp.placeholder = "/ 50"; inp.inputMode = "numeric";
-    inp.value = grades[key] || "";
-    inp.oninput = function(){ grades[key] = inp.value; };
-    gr.appendChild(inp); g.appendChild(gr);
-  });
-  students.forEach(function(st){
-    var o = document.createElement("option");
-    o.value = st.id; o.textContent = st.name + " - " + className(st.cls);
-    f.appendChild(o);
-  });
-  var q = el("search").value.trim(); var found = 0;
-  students.forEach(function(st){
-    if(!q || st.name.indexOf(q) > -1){ s.appendChild(row(st.name, className(st.cls))); found++; }
-  });
-  if(!found){ s.appendChild(row("ما في طالب بالاسم ده")); }
-  el("totalCount").textContent = students.length;
-  var p = 0, ab = 0;
-  Object.keys(att).forEach(function(k){ if(att[k]){ p++; } else { ab++; } });
-  el("pc").textContent = p; el("ac").textContent = ab;
-}
-function today(){ return new Date().toISOString().slice(0,10); }
+var a=el("attList"),g=el("gradeList"),f=el("feeStudent"),s=el("searchList");
+a.innerHTML="";g.innerHTML="";f.innerHTML="";s.innerHTML="";
+byClass(cls).forEach(function(st){
+if(att[st.id]===undefined){att[st.id]=true;}
+var r=row(st.name),b=document.createElement("button");
+if(att[st.id]){b.className="toggle present";b.textContent="حاضر";}
+else{b.className="toggle absent";b.textContent="غائب";}
+b.onclick=function(){att[st.id]=!att[st.id];render();};
+r.appendChild(b);a.appendChild(r);});
+var subject=el("subject").value;
+byClass(gcls).forEach(function(st){
+var key=gcls+"-"+subject+"-"+st.id,gr=row(st.name);
+var inp=document.createElement("input");
+inp.className="grade";inp.placeholder="/ 50";inp.inputMode="numeric";
+inp.value=grades[key]||"";inp.oninput=function(){grades[key]=inp.value;};
+gr.appendChild(inp);g.appendChild(gr);});
+students.forEach(function(st){var o=document.createElement("option");
+o.value=st.id;o.textContent=st.name+" - "+className(st.cls);f.appendChild(o);});
+var q=el("search").value.trim(),found=0;
+students.forEach(function(st){
+if(!q||st.name.indexOf(q)>-1){s.appendChild(row(st.name,className(st.cls)));found++;}});
+if(!found){s.appendChild(row("ما في طالب بالاسم ده"));}
+el("totalCount").textContent=students.length;
+var p=0,ab=0;Object.keys(att).forEach(function(k){if(att[k]){p++;}else{ab++;}});
+el("pc").textContent=p;el("ac").textContent=ab;}
+function today(){return new Date().toISOString().slice(0,10);}
 function toast(n){
-  var msgs = {1:"تم حفظ الحضور",2:"تم حفظ الدرجات",3:"تم تسجيل الدفع",4:"تم إرسال الإشعار",5:"حصلت مشكلة، جرب تاني",6:"اكتب البيانات أولاً",7:"تم نشر الحصة ✓",8:"تم حذف الحصة"};
-  var t = el("toast"); t.textContent = msgs[n]; t.classList.add("show");
-  setTimeout(function(){ t.classList.remove("show"); }, 2500);
-}
+var m={1:"تم حفظ الحضور",2:"تم حفظ الدرجات",3:"تم تسجيل الدفع",4:"تم إرسال الإشعار",5:"حصلت مشكلة، جرب تاني",6:"اكتب البيانات أولاً",7:"تم نشر الحصة",8:"تم حذف الحصة"};
+var t=el("toast");t.textContent=m[n];t.classList.add("show");
+setTimeout(function(){t.classList.remove("show");},2500);}
 function saveAll(kind){
-  if(kind === 1){
-    var records = {};
-    byClass(cls).forEach(function(st){ records[st.id] = att[st.id] !== false; });
-    db.collection("attendance").doc(today() + "-" + cls)
-      .set({date:today(), cls:cls, records:records})
-      .then(function(){ toast(1); }).catch(function(){ toast(5); });
-  } else {
-    var subject = el("subject").value; var rec = {};
-    byClass(gcls).forEach(function(st){
-      var key = gcls + "-" + subject + "-" + st.id;
-      rec[st.id] = grades[key] || "";
-    });
-    db.collection("grades").doc(gcls + "-" + subject)
-      .set({cls:gcls, subject:subject, records:rec})
-      .then(function(){ toast(2); }).catch(function(){ toast(5); });
-  }
-}
+if(kind===1){var records={};
+byClass(cls).forEach(function(st){records[st.id]=att[st.id]!==false;});
+db.collection("attendance").doc(today()+"-"+cls)
+.set({date:today(),cls:cls,records:records})
+.then(function(){toast(1);}).catch(function(){toast(5);});
+}else{var subject=el("subject").value,rec={};
+byClass(gcls).forEach(function(st){
+var key=gcls+"-"+subject+"-"+st.id;rec[st.id]=grades[key]||"";});
+db.collection("grades").doc(gcls+"-"+subject)
+.set({cls:gcls,subject:subject,records:rec})
+.then(function(){toast(2);}).catch(function(){toast(5);});}}
 function toggleWhen(){
-  el("whenBox").style.display = el("lessonType").value === "live" ? "block" : "none";
-}
+el("whenBox").style.display=el("lessonType").value==="live"?"block":"none";}
 function addLesson(){
-  var title = el("lessonTitle").value.trim();
-  var link = el("lessonLink").value.trim();
-  if(!title || !link){ toast(6); return; }
-  if(link.indexOf("http") !== 0){ link = "https://" + link; }
-  var data = {title:title, subject:el("lessonSubject").value,
-    cls:parseInt(el("lessonCls").value), type:el("lessonType").value,
-    link:link, when:el("lessonWhen").value, time:Date.now()};
-  db.collection("lessons").add(data).then(function(){
-    toast(7);
-    el("lessonTitle").value = ""; el("lessonLink").value = ""; el("lessonWhen").value = "";
-    loadLessonsAdmin();
-  }).catch(function(){ toast(5); });
-}
+var title=el("lessonTitle").value.trim(),link=el("lessonLink").value.trim();
+if(!title||!link){toast(6);return;}
+if(link.indexOf("http")!==0){link="https://"+link;}
+var data={title:title,subject:el("lessonSubject").value,
+cls:parseInt(el("lessonCls").value),type:el("lessonType").value,
+link:link,when:el("lessonWhen").value,time:Date.now()};
+db.collection("lessons").add(data).then(function(){toast(7);
+el("lessonTitle").value="";el("lessonLink").value="";el("lessonWhen").value="";
+loadLessonsAdmin();}).catch(function(){toast(5);});}
 function loadLessonsAdmin(){
-  var box = el("lessonsAdmin"); box.innerHTML = "";
-  db.collection("lessons").get().then(function(snap){
-    if(snap.empty){ box.appendChild(row("ما في حصص منشورة")); return; }
-    var list = [];
-    snap.forEach(function(doc){ var l = doc.data(); l.id = doc.id; list.push(l); });
-    list.sort(function(a,b){ return (b.time || 0) - (a.time || 0); });
-    list.forEach(function(l){
-      var d = document.createElement("div"); d.className = "lessonRow";
-      var b = document.createElement("b");
-      b.textContent = (l.type === "live" ? "🔴 " : "▶ ") + l.title;
-      d.appendChild(b);
-      var s = document.createElement("span");
-      s.textContent = l.subject + " • " + className(l.cls) + (l.type === "live" ? "
+var box=el("lessonsAdmin");box.innerHTML="";
+db.collection("lessons").get().then(function(snap){
+if(snap.empty){box.appendChild(row("ما في حصص منشورة"));return;}
+var list=[];snap.forEach(function(doc){var l=doc.data();l.id=doc.id;list.push(l);});
+list.sort(function(a,b){return (b.time||0)-(a.time||0);});
+list.forEach(function(l){
+var d=document.createElement("div");d.className="lessonRow";
+var b=document.createElement("b");
+b.textContent=(l.type==="live"?"مباشرة: ":"مسجلة: ")+l.title;d.appendChild(b);
+var s=document.createElement("span");
+s.textContent=l.subject+" - "+className(l.cls);d.appendChild(s);
+var del=document.createElement("button");
+del.className="del";del.textContent="حذف";
+del.onclick=function(){db.collection("lessons").doc(l.id).delete()
+.then(function(){toast(8);loadLessonsAdmin();}).catch(function(){toast(5);});};
+d.appendChild(del);box.appendChild(d);});
+}).catch(function(){toast(5);});}
+function saveFee(){
+var amount=el("feeAmount").value.trim();if(!amount){toast(6);return;}
+db.collection("fees").add({studentId:el("feeStudent").value,amount:amount,date:today()})
+.then(function(){toast(3);el("feeAmount").value="";}).catch(function(){toast(5);});}
+function sendNotice(){
+var text=el("noticeText").value.trim();if(!text){toast(6);return;}
+db.collection("notices").add({text:text,date:today(),time:Date.now()})
+.then(function(){toast(4);el("noticeText").value="";}).catch(function(){toast(5);});}
+</script>
+</body>
+</html>
