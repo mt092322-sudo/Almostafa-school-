@@ -13,7 +13,7 @@
 <script>
 firebase.initializeApp({apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",authDomain:"almostafa-school-8f7a5.firebaseapp.com",projectId:"almostafa-school-8f7a5",appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
 var db=firebase.firestore();
-var names=["رمان إبراهيم","إسلام أبو القاسم","أحمد حسب الرسول","محمد إبراهيم","ميار خالد","عمر أمير","محمد أمير","عبد العال محمد","زهراء موسى","ميساء سليمان","زينب محمد سعيد","علي حسن","الربيع عبد الرحمن","محمد يسار","محي الدين هشام"];
+var names=["رمان إبراهيم","إسلام أبو القاسم","أحمد حسب الرسول","محمد إبراهيم","ميار خالد","عمر أمير","محمد أمير","عبد العال محمد","زهراء موسى","ميساء سليمان","زينب محمد سعيد","علي حسن","الربيع عبد الرحمن","محمد ياسر","محي الدين هشام"];
 function run(){var m=document.getElementById("m");m.textContent="جاري...";
 firebase.auth().signInWithEmailAndPassword(document.getElementById("e").value.trim(),document.getElementById("p").value.trim())
 .then(function(){return db.collection("students").where("cls","==",9).get();})
