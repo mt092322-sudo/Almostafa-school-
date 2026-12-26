@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:sans-serif;padding:20px">
+<h3>أكواد أولياء أمور تالت</h3>
+<input id="e" placeholder="إيميل المدير" style="width:100%;padding:14px;margin:6px 0">
+<input id="p" placeholder="كلمة السر" type="password" style="width:100%;padding:14px;margin:6px 0">
+<button onclick="run()" style="width:100%;padding:16px;font-size:18px">توليد الأكواد</button>
+<div id="list" style="font-size:19px;line-height:2"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",authDomain:"almostafa-school-8f7a5.firebaseapp.com",projectId:"almostafa-school-8f7a5",appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
+var db=firebase.firestore();
+function run(){var list=document.getElementById("list");list.textContent="جاري...";
+firebase.auth().signInWithEmailAndPassword(document.getElementById("e").value.trim(),document.getElementById("p").value.trim())
+.then(function(){return db.collection("students").where("cls","==",9).get();})
+.then(function(snap){var used={},docs=[];
+snap.forEach(function(d){docs.push(d);if(d.data().code){used[d.data().code]=1;}});
+var ps=docs.map(function(d){var s=d.data();
+if(!s.code){var c;do{c=String(1000+Math.floor(Math.random()*9000));}while(used[c]);
+used[c]=1;s.code=c;return d.ref.update({code:c}).then(function(){return s;});}
+return Promise.resolve(s);});
+return Promise.all(ps);})
+.then(function(all){list.innerHTML="";
+all.sort(function(a,b){return a.name<b.name?-1:1;});
+all.forEach(function(s){var d=document.createElement("div");
+d.textContent=s.name+" : "+s.code;list.appendChild(d);});})
+.catch(function(e){list.textContent="خطأ: "+e.message;});}
+</script></body></html>
