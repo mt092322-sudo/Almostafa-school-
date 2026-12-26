@@ -13,8 +13,8 @@ body{margin:0;background:#f4f6f9;color:#102a56;padding-bottom:86px}
 .big{width:118px;height:118px;font-size:56px;margin:16px auto}
 h2{text-align:center;margin:10px 0 4px}.sub{text-align:center;color:#8a94a6;margin:0 0 20px}
 .card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 22px #102a5610}
-input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:14px;font-size:16px;font-family:inherit}
-input,select{border:1.5px solid #dde3ec;background:#fbfcfe}
+input,button{width:100%;padding:14px;margin:7px 0;border-radius:14px;font-size:16px;font-family:inherit}
+input{border:1.5px solid #dde3ec;background:#fbfcfe;text-align:center;font-size:22px;letter-spacing:6px}
 button{background:#102a56;color:#fff;border:0;font-weight:700;cursor:pointer}
 #msg{color:#dc5050;text-align:center;min-height:22px}#app{display:none}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
@@ -36,7 +36,6 @@ nav i{display:block;font-style:normal;font-size:19px}
 <div id="loginBox"><div class="emblem big">م</div>
 <h2>مدارس المصطفى الخاصة</h2><p class="sub">بوابة ولي الأمر</p>
 <div class="card">
-<select id="studentSel"><option value="">جاري تحميل الأسماء...</option></select>
 <input id="codeInput" placeholder="الكود السري" inputmode="numeric">
 <button onclick="doLogin()">دخول</button><p id="msg"></p>
 </div></div>
@@ -73,29 +72,24 @@ apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",
 authDomain:"almostafa-school-8f7a5.firebaseapp.com",
 projectId:"almostafa-school-8f7a5",
 appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
-var db=firebase.firestore(),students=[],me=null;
+var db=firebase.firestore(),me=null;
 var pages=["page-home","page-lessons","page-grades","page-fees","page-notices"];
 function el(id){return document.getElementById(id);}
 el("dateText").textContent=new Date().toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"});
 function className(c){return c===6?"الصف السادس":"الثالث متوسط";}
-db.collection("students").get().then(function(snap){
-students=[];snap.forEach(function(d){var s=d.data();s.id=d.id;students.push(s);});
-students.sort(function(a,b){return a.cls-b.cls||(a.name<b.name?-1:1);});
-var sel=el("studentSel");sel.innerHTML="";
-var o=document.createElement("option");o.value="";o.textContent="اختر اسم الطالب";sel.appendChild(o);
-students.forEach(function(s){var op=document.createElement("option");
-op.value=s.id;op.textContent=s.name+" - "+className(s.cls);sel.appendChild(op);});
-}).catch(function(){el("msg").textContent="حصلت مشكلة في التحميل";});
 function doLogin(){
-var id=el("studentSel").value,code=el("codeInput").value.trim();
-if(!id||!code){el("msg").textContent="اختر الاسم واكتب الكود";return;}
-me=null;students.forEach(function(s){if(s.id===id){me=s;}});
-if(!me||String(me.code)!==code){el("msg").textContent="الكود غلط";return;}
+var code=el("codeInput").value.trim();
+if(!code){el("msg").textContent="اكتب الكود السري";return;}
+el("msg").textContent="جاري الدخول...";
+db.collection("students").where("code","==",code).get().then(function(snap){
+if(snap.empty){el("msg").textContent="الكود غلط";return;}
+snap.forEach(function(d){me=d.data();me.id=d.id;});
 el("loginBox").style.display="none";el("app").style.display="block";
 el("nav").style.display="flex";
 el("who").textContent=me.name+" - "+className(me.cls);
 el("hello").textContent="أهلاً بيك، متابعة "+me.name;
-loadAll();}
+loadAll();
+}).catch(function(){el("msg").textContent="حصلت مشكلة، جرب تاني";});}
 function go(n){pages.forEach(function(id,i){el(id).classList.toggle("active",i===n);});
 var b=el("nav").children;for(var i=0;i<b.length;i++){b[i].classList.toggle("active",i===n);}
 window.scrollTo(0,0);}
