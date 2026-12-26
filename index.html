@@ -3,83 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تطبيق ولي الأمر</title>
+<title>مدارس المصطفى الخاصة</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:"Tajawal",sans-serif}
-body{margin:0;background:#f4f6f9;color:#102a56}
+body{margin:0;background:#f4f6f9;color:#102a56;padding-bottom:86px}
 .wrap{max-width:520px;margin:auto;padding:18px}
 .emblem{width:52px;height:52px;border-radius:50%;background:#102a56;color:#d9b878;border:3px solid #b08d57;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0}
 .big{width:118px;height:118px;font-size:56px;margin:16px auto}
-h2{text-align:center;margin:10px 0 4px}
-.sub{text-align:center;color:#8a94a6;margin:0 0 20px}
+h2{text-align:center;margin:10px 0 4px}.sub{text-align:center;color:#8a94a6;margin:0 0 20px}
 .card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 22px #102a5610}
-input,button{width:100%;padding:14px;margin:7px 0;border-radius:14px;font-size:16px;font-family:inherit}
-input{border:1.5px solid #dde3ec;background:#fbfcfe}
+input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:14px;font-size:16px;font-family:inherit}
+input,select{border:1.5px solid #dde3ec;background:#fbfcfe}
 button{background:#102a56;color:#fff;border:0;font-weight:700;cursor:pointer}
-#msg{color:#dc5050;text-align:center;min-height:22px}
-#app{display:none}
+#msg{color:#dc5050;text-align:center;min-height:22px}#app{display:none}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .top span{color:#b08d57;font-size:13px;display:block}
 .hero{background:#102a56;color:#fff;border-radius:22px;padding:22px;margin:14px 0}
-.hero p{margin:0;color:#c6d2e6}
-.hero b{font-size:23px}
+.hero p{margin:0;color:#c6d2e6}.hero b{font-size:22px}
 .sec{font-weight:800;margin:20px 2px 4px;font-size:17px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #eef1f5}
-.row:last-child{border:0}
-.green{color:#2ea05a}.red{color:#dc5050}.gold{color:#b08d57}
-.badge{padding:6px 18px;border-radius:99px;font-weight:700;font-size:14px}
-.present{background:#e8f5ee;color:#2ea05a}
-.absent{background:#fdecec;color:#dc5050}
-.notice{padding:12px 0;border-bottom:1px solid #eef1f5}
-.notice:last-child{border:0}
-.notice span{color:#8a94a6;font-size:13px;display:block}
-.lesson{padding:12px 0;border-bottom:1px solid #eef1f5}
-.lesson:last-child{border:0}
-.lesson b{display:block}
-.lesson span{color:#8a94a6;font-size:13px;display:block;margin:2px 0 8px}
-.lesson button{margin:0;padding:11px}
-.lesson .liveBtn{background:#2ea05a}
-.lesson iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:10px}
-.logout{background:none;color:#8a94a6}
-</style>
-</head>
-<body>
-<div class="wrap">
-<div id="loginBox">
-<div class="emblem big">م</div>
-<h2>مدارس المصطفى الخاصة</h2>
-<p class="sub">تطبيق ولي الأمر</p>
+.row span{color:#8a94a6;font-size:13px;display:block}
+.page{display:none}.page.active{display:block}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:none;justify-content:space-around;padding:10px 2px 14px;box-shadow:0 -4px 20px #102a5614;z-index:6}
+nav button{background:none;color:#8a94a6;width:auto;margin:0;padding:6px 9px;font-size:12px}
+nav button.active{color:#102a56;background:#eef2f8}
+nav i{display:block;font-style:normal;font-size:19px}
+.join{display:block;text-align:center;background:#2ea05a;color:#fff;padding:13px;border-radius:14px;text-decoration:none;font-weight:700;margin-top:10px}
+.watch{background:#102a56}.logout{background:none;color:#8a94a6}
+.green{color:#2ea05a}.red{color:#dc5050}
+</style></head><body><div class="wrap">
+<div id="loginBox"><div class="emblem big">م</div>
+<h2>مدارس المصطفى الخاصة</h2><p class="sub">بوابة ولي الأمر</p>
 <div class="card">
-<input id="phoneInput" placeholder="رقم تلفون ولي الأمر" inputmode="tel">
-<input id="codeInput" placeholder="الرقم السري" type="password" inputmode="numeric">
-<button onclick="doLogin()">دخول</button>
-<p id="msg"></p>
-</div>
-</div>
+<select id="studentSel"><option value="">جاري تحميل الأسماء...</option></select>
+<input id="codeInput" placeholder="الكود السري" inputmode="numeric">
+<button onclick="doLogin()">دخول</button><p id="msg"></p>
+</div></div>
 <div id="app">
 <div class="top"><div class="emblem">م</div>
-<div><b>مدارس المصطفى الخاصة</b><span>تطبيق ولي الأمر</span></div></div>
-<div class="hero">
-<p>الطالب</p>
-<b id="studentName"></b>
-<p id="studentClass"></p>
+<div><b>مدارس المصطفى الخاصة</b><span id="who"></span></div></div>
+<div class="page active" id="page-home">
+<div class="hero"><p id="dateText"></p><b id="hello"></b></div>
+<div class="sec">حضور اليوم</div><div class="card" id="attBox"></div>
+<div class="sec">آخر إشعار</div><div class="card" id="noticeBox"></div>
 </div>
-<div class="sec">حضور اليوم</div>
-<div class="card">
-<div class="row"><span id="attDate">اليوم</span><span class="badge" id="attBadge">...</span></div>
-</div>
-<div class="sec">الحصص</div>
-<div class="card" id="lessonsList"></div>
-<div class="sec">الدرجات</div>
-<div class="card" id="gradesList"></div>
-<div class="sec">الأقساط المدفوعة</div>
-<div class="card" id="feesList"></div>
-<div class="sec">إشعارات المدرسة</div>
-<div class="card" id="noticesList"></div>
+<div class="page" id="page-lessons"><div class="sec">الحصص</div>
+<div id="lessonsBox"></div></div>
+<div class="page" id="page-grades"><div class="sec">الدرجات</div>
+<div class="card" id="gradesBox"></div></div>
+<div class="page" id="page-fees"><div class="sec">الأقساط المدفوعة</div>
+<div class="card" id="feesBox"></div></div>
+<div class="page" id="page-notices"><div class="sec">الإشعارات</div>
+<div class="card" id="noticesBox"></div>
 <button class="logout" onclick="location.reload()">تسجيل خروج</button>
-</div>
-</div>
+</div></div></div>
+<nav id="nav">
+<button class="active" onclick="go(0)"><i>⌂</i>الرئيسية</button>
+<button onclick="go(1)"><i>▶</i>الحصص</button>
+<button onclick="go(2)"><i>✎</i>الدرجات</button>
+<button onclick="go(3)"><i>◉</i>الأقساط</button>
+<button onclick="go(4)"><i>✉</i>الإشعارات</button>
+</nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -87,124 +72,91 @@ firebase.initializeApp({
 apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",
 authDomain:"almostafa-school-8f7a5.firebaseapp.com",
 projectId:"almostafa-school-8f7a5",
-appId:"1:443745387511:web:e9669962e5d1753a77a4f2"
-});
-var db = firebase.firestore();
-var student = null;
-function el(id){ return document.getElementById(id); }
-function today(){ return new Date().toISOString().slice(0,10); }
+appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
+var db=firebase.firestore(),students=[],me=null;
+var pages=["page-home","page-lessons","page-grades","page-fees","page-notices"];
+function el(id){return document.getElementById(id);}
+el("dateText").textContent=new Date().toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"});
+function className(c){return c===6?"الصف السادس":"الثالث متوسط";}
+db.collection("students").get().then(function(snap){
+students=[];snap.forEach(function(d){var s=d.data();s.id=d.id;students.push(s);});
+students.sort(function(a,b){return a.cls-b.cls||(a.name<b.name?-1:1);});
+var sel=el("studentSel");sel.innerHTML="";
+var o=document.createElement("option");o.value="";o.textContent="اختر اسم الطالب";sel.appendChild(o);
+students.forEach(function(s){var op=document.createElement("option");
+op.value=s.id;op.textContent=s.name+" - "+className(s.cls);sel.appendChild(op);});
+}).catch(function(){el("msg").textContent="حصلت مشكلة في التحميل";});
 function doLogin(){
-  var p = el("phoneInput").value.trim();
-  var c = el("codeInput").value.trim();
-  el("msg").textContent = "جاري الدخول...";
-  db.collection("students").where("phone","==",p).where("code","==",c).get()
-  .then(function(snap){
-    if(snap.empty){ el("msg").textContent = "الرقم أو الرقم السري غلط"; return; }
-    snap.forEach(function(doc){ student = doc.data(); student.id = doc.id; });
-    el("loginBox").style.display = "none";
-    el("app").style.display = "block";
-    el("studentName").textContent = student.name;
-    el("studentClass").textContent = student.cls === 6 ? "الصف السادس" : "الثالث متوسط";
-    loadAll();
-  }).catch(function(){ el("msg").textContent = "حصلت مشكلة، جرب تاني"; });
-}
-function row(name, value){
-  var r = document.createElement("div"); r.className = "row";
-  var s = document.createElement("span"); s.textContent = name;
-  var b = document.createElement("b"); b.textContent = value;
-  r.appendChild(s); r.appendChild(b); return r;
-}
-function loadAll(){ loadAttendance(); loadLessons(); loadGrades(); loadFees(); loadNotices(); }
-function loadAttendance(){
-  var badge = el("attBadge");
-  db.collection("attendance").doc(today() + "-" + student.cls).get().then(function(doc){
-    if(!doc.exists){ badge.textContent = "لسه ما اتسجل"; badge.className = "badge"; return; }
-    if(doc.data().records[student.id]){ badge.textContent = "حاضر"; badge.className = "badge present"; }
-    else { badge.textContent = "غائب"; badge.className = "badge absent"; }
-  });
-}
-function youtubeId(link){
-  var m = link.match(/(?:youtu\.be\/|watch\?v=|shorts\/|embed\/)([\w-]{6,})/);
-  return m ? m[1] : "";
-}
-function loadLessons(){
-  var box = el("lessonsList"); box.innerHTML = "";
-  db.collection("lessons").get().then(function(snap){
-    var list = [];
-    snap.forEach(function(doc){
-      var l = doc.data();
-      if(l.cls === student.cls || l.cls === 0){ list.push(l); }
-    });
-    if(!list.length){ box.appendChild(row("ما في حصص لسه", "")); return; }
-    list.sort(function(a,b){
-      if(a.type !== b.type){ return a.type === "live" ? -1 : 1; }
-      return (b.time || 0) - (a.time || 0);
-    });
-    list.forEach(function(l){
-      var d = document.createElement("div"); d.className = "lesson";
-      var b = document.createElement("b"); b.textContent = l.title; d.appendChild(b);
-      var s = document.createElement("span");
-      if(l.type === "live"){
-        var when = l.when ? new Date(l.when).toLocaleString("ar",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}) : "";
-        s.textContent = "🔴 مباشرة • " + l.subject + (when ? " • " + when : "");
-      } else {
-        s.textContent = "▶ مسجلة • " + l.subject;
-      }
-      d.appendChild(s);
-      var btn = document.createElement("button");
-      if(l.type === "live"){
-        btn.className = "liveBtn"; btn.textContent = "انضم للحصة الآن";
-        btn.onclick = function(){ window.open(l.link, "_blank"); };
-      } else {
-        btn.textContent = "شاهد الحصة";
-        btn.onclick = function(){
-          if(d.querySelector("iframe")){ return; }
-          var id = youtubeId(l.link);
-          if(!id){ window.open(l.link, "_blank"); return; }
-          var f = document.createElement("iframe");
-          f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1";
-          f.allow = "autoplay; encrypted-media; fullscreen";
-          f.allowFullscreen = true;
-          d.appendChild(f);
-          btn.textContent = "الحصة شغالة تحت 👇";
-        };
-      }
-      d.appendChild(btn);
-      box.appendChild(d);
-    });
-  }).catch(function(){ box.appendChild(row("حصلت مشكلة في تحميل الحصص", "")); });
-}
-function loadGrades(){
-  var box = el("gradesList"); box.innerHTML = "";
-  ["الجغرافيا","الرياضيات","العربي","الإنجليزي","العلوم"].forEach(function(subject){
-    db.collection("grades").doc(student.cls + "-" + subject).get().then(function(doc){
-      var value = "لسه ما نزلت";
-      if(doc.exists){ var v = doc.data().records[student.id]; if(v){ value = v + " / 50"; } }
-      box.appendChild(row(subject, value));
-    });
-  });
-}
-function loadFees(){
-  var box = el("feesList"); box.innerHTML = "";
-  db.collection("fees").where("studentId","==",student.id).get().then(function(snap){
-    if(snap.empty){ box.appendChild(row("ما في دفعات مسجلة", "")); return; }
-    snap.forEach(function(doc){ var f = doc.data(); box.appendChild(row(f.date, f.amount)); });
-  });
-}
+var id=el("studentSel").value,code=el("codeInput").value.trim();
+if(!id||!code){el("msg").textContent="اختر الاسم واكتب الكود";return;}
+me=null;students.forEach(function(s){if(s.id===id){me=s;}});
+if(!me||String(me.code)!==code){el("msg").textContent="الكود غلط";return;}
+el("loginBox").style.display="none";el("app").style.display="block";
+el("nav").style.display="flex";
+el("who").textContent=me.name+" - "+className(me.cls);
+el("hello").textContent="أهلاً بيك، متابعة "+me.name;
+loadAll();}
+function go(n){pages.forEach(function(id,i){el(id).classList.toggle("active",i===n);});
+var b=el("nav").children;for(var i=0;i<b.length;i++){b[i].classList.toggle("active",i===n);}
+window.scrollTo(0,0);}
+function row(box,title,note){
+var r=document.createElement("div");r.className="row";
+var d=document.createElement("div");var b=document.createElement("b");
+b.textContent=title;d.appendChild(b);
+if(note){var s=document.createElement("span");s.textContent=note;d.appendChild(s);}
+r.appendChild(d);box.appendChild(r);return r;}
+function today(){return new Date().toISOString().slice(0,10);}
+function loadAll(){loadAtt();loadLessons();loadGrades();loadFees();loadNotices();}
+function loadAtt(){var box=el("attBox");box.innerHTML="";
+db.collection("attendance").doc(today()+"-"+me.cls).get().then(function(doc){
+if(!doc.exists){row(box,"لسه ما اتسجل حضور اليوم");return;}
+var rec=doc.data().records||{};
+if(rec[me.id]===undefined){row(box,"لسه ما اتسجل حضور اليوم");return;}
+var r=row(box,rec[me.id]?"حاضر اليوم ✓":"غائب اليوم",today());
+r.firstChild.firstChild.className=rec[me.id]?"green":"red";
+}).catch(function(){row(box,"حصلت مشكلة");});}
+function loadLessons(){var box=el("lessonsBox");box.innerHTML="";
+db.collection("lessons").get().then(function(snap){
+var list=[];snap.forEach(function(d){var l=d.data();
+if(l.cls===me.cls||l.cls===0){list.push(l);}});
+if(!list.length){var c=document.createElement("div");c.className="card";
+box.appendChild(c);row(c,"ما في حصص منشورة");return;}
+list.sort(function(a,b){return (b.time||0)-(a.time||0);});
+list.forEach(function(l){
+var c=document.createElement("div");c.className="card";box.appendChild(c);
+var note=l.subject+(l.type==="live"?" - حصة مباشرة":" - حصة مسجلة");
+if(l.type==="live"&&l.when){note+=" - "+l.when.replace("T"," ");}
+row(c,l.title,note);
+var a=document.createElement("a");a.href=l.link;a.target="_blank";
+a.className="join"+(l.type==="live"?"":" watch");
+a.textContent=l.type==="live"?"انضم للحصة":"شاهد الحصة";
+c.appendChild(a);});
+}).catch(function(){});}
+function loadGrades(){var box=el("gradesBox");box.innerHTML="";
+db.collection("grades").where("cls","==",me.cls).get().then(function(snap){
+if(snap.empty){row(box,"لسه ما في درجات");return;}
+snap.forEach(function(d){var g=d.data(),rec=g.records||{};
+row(box,g.subject,(rec[me.id]||"-")+" / 50");});
+}).catch(function(){row(box,"حصلت مشكلة");});}
+function loadFees(){var box=el("feesBox");box.innerHTML="";
+db.collection("fees").where("studentId","==",me.id).get().then(function(snap){
+if(snap.empty){row(box,"لسه ما في دفعات مسجلة");return;}
+var total=0,list=[];
+snap.forEach(function(d){list.push(d.data());total+=parseFloat(d.data().amount)||0;});
+list.sort(function(a,b){return a.date<b.date?-1:1;});
+list.forEach(function(f){row(box,f.amount+" جنيه",f.date);});
+row(box,"المجموع المدفوع",total+" جنيه");
+}).catch(function(){row(box,"حصلت مشكلة");});}
 function loadNotices(){
-  var box = el("noticesList"); box.innerHTML = "";
-  db.collection("notices").get().then(function(snap){
-    if(snap.empty){ box.appendChild(row("ما في إشعارات", "")); return; }
-    var list = [];
-    snap.forEach(function(doc){ list.push(doc.data()); });
-    list.sort(function(a,b){ return b.time - a.time; });
-    list.forEach(function(n){
-      var d = document.createElement("div"); d.className = "notice"; d.textContent = n.text;
-      var s = document.createElement("span"); s.textContent = n.date;
-      d.appendChild(s); box.appendChild(d);
-    });
-  });
-}
+db.collection("notices").get().then(function(snap){
+var list=[];snap.forEach(function(d){list.push(d.data());});
+list.sort(function(a,b){return (b.time||0)-(a.time||0);});
+var box=el("noticesBox");box.innerHTML="";
+var first=el("noticeBox");first.innerHTML="";
+if(!list.length){row(box,"ما في إشعارات");row(first,"ما في إشعارات");return;}
+row(first,list[0].text,list[0].date);
+list.forEach(function(n){row(box,n.text,n.date);});
+}).catch(function(){});}
 </script>
 </body>
 </html>
