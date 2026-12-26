@@ -19,7 +19,13 @@ mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
 animation:float 2.6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 h2{text-align:center;margin:10px 0 4px;font-weight:900;font-size:27px;color:#0a1e40}
-.sub{text-align:center;color:#b08d57;margin:0 0 20px;font-weight:800}
+.sub{text-align:center;color:#b08d57;margin:0 0 6px;font-weight:800}
+.motto{text-align:center;margin:0 auto 20px;width:fit-content;
+padding:8px 22px;border-radius:999px;font-weight:900;font-size:16px;
+color:#e8c87a;letter-spacing:1px;
+background:linear-gradient(135deg,#0a1e40,#1d3f73);
+border:1.5px solid #b08d57;box-shadow:0 8px 20px #102a5544}
+.motto span{color:#fff}
 .card{background:#ffffffd9;border-radius:24px;padding:18px;margin:12px 0;
 box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
 input,button{width:100%;padding:15px;margin:7px 0;border-radius:16px;font-size:16px;font-family:inherit}
@@ -65,6 +71,7 @@ box-shadow:0 8px 20px #102a5644}
 <div class="wrap">
 <div id="loginBox"><img class="logo big" src="Logo.jpg" alt="شعار المدرسة">
 <h2>مدارس المصطفى الخاصة</h2><p class="sub">✦ بوابة ولي الأمر ✦</p>
+<p class="motto"><span>انضباط</span> ✦ <span>دقة</span> ✦ <span>تميز</span></p>
 <div class="card">
 <input id="codeInput" placeholder="الكود السري" inputmode="numeric">
 <button onclick="doLogin()">دخول</button><p id="msg"></p>
