@@ -7,61 +7,64 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:"Tajawal",sans-serif}
-body{margin:0;color:#102a56;padding-bottom:96px;
-background:linear-gradient(180deg,#dbeafe 0,#fef9e7 45%,#f4f6f9 100%);min-height:100vh}
+body{margin:0;color:#102a56;padding-bottom:96px;min-height:100vh;
+background:linear-gradient(180deg,#fdf6e3 0,#f7ecd2 40%,#f4f6f9 100%)}
 .wrap{max-width:520px;margin:auto;padding:18px}
-.emblem{width:52px;height:52px;border-radius:18px;color:#fff;
-background:linear-gradient(135deg,#102a56,#2563eb);
-border:3px solid #f59e0b;display:flex;align-items:center;justify-content:center;
-font-size:26px;font-weight:900;flex-shrink:0;box-shadow:0 8px 20px #2563eb44}
+.emblem{width:52px;height:52px;border-radius:18px;color:#e8c87a;
+background:linear-gradient(135deg,#0a1e40,#102a56 60%,#1d3f73);
+border:3px solid #b08d57;display:flex;align-items:center;justify-content:center;
+font-size:26px;font-weight:900;flex-shrink:0;box-shadow:0 8px 20px #102a5644}
 .big{width:124px;height:124px;font-size:60px;margin:22px auto 14px;border-radius:38px;
 animation:float 2.6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-h2{text-align:center;margin:10px 0 4px;font-weight:900;font-size:27px}
-.sub{text-align:center;color:#64748b;margin:0 0 20px;font-weight:700}
+h2{text-align:center;margin:10px 0 4px;font-weight:900;font-size:27px;color:#0a1e40}
+.sub{text-align:center;color:#b08d57;margin:0 0 20px;font-weight:800}
 .card{background:#ffffffee;border-radius:24px;padding:18px;margin:12px 0;
-box-shadow:0 10px 28px #102a5618;border:1px solid #ffffff}
+box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
 input,button{width:100%;padding:15px;margin:7px 0;border-radius:16px;font-size:16px;font-family:inherit}
-input{border:2px solid #bfdbfe;background:#eff6ff;text-align:center;
+input{border:2px solid #d9c48f;background:#fdf6e3;text-align:center;
 font-size:24px;letter-spacing:8px;font-weight:800;color:#102a56}
-input:focus{outline:none;border-color:#f59e0b;background:#fffbeb}
-button{border:0;font-weight:800;cursor:pointer;color:#fff;
-background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 8px 20px #f9731644}
+input:focus{outline:none;border-color:#b08d57;background:#fff}
+button{border:0;font-weight:800;cursor:pointer;color:#0a1e40;
+background:linear-gradient(135deg,#e8c87a,#b08d57);box-shadow:0 8px 20px #b08d5744}
 button:active{transform:scale(.98)}
-#msg{color:#dc2626;text-align:center;min-height:22px;font-weight:700}
+#msg{color:#b91c1c;text-align:center;min-height:22px;font-weight:700}
 #app{display:none}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.top b{font-size:18px}.top span{color:#d97706;font-size:13px;display:block;font-weight:700}
+.top b{font-size:18px;color:#0a1e40}
+.top span{color:#b08d57;font-size:13px;display:block;font-weight:800}
 .hero{color:#fff;border-radius:28px;padding:24px;margin:14px 0;position:relative;overflow:hidden;
-background:linear-gradient(135deg,#102a56,#2563eb 60%,#06b6d4);
-box-shadow:0 14px 32px #2563eb55}
-.hero:after{content:"🎓";position:absolute;left:14px;bottom:-8px;font-size:72px;opacity:.35}
-.hero p{margin:0;color:#bfdbfe;font-weight:700}.hero b{font-size:23px;font-weight:900}
-.sec{font-weight:900;margin:22px 2px 4px;font-size:18px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #e2e8f0}
+background:linear-gradient(135deg,#0a1e40,#102a56 55%,#1d3f73);
+border:2px solid #b08d57;box-shadow:0 14px 32px #102a5555}
+.hero:after{content:"🎓";position:absolute;left:14px;bottom:-8px;font-size:72px;opacity:.3}
+.hero p{margin:0;color:#e8c87a;font-weight:700}.hero b{font-size:23px;font-weight:900}
+.sec{font-weight:900;margin:22px 2px 4px;font-size:18px;color:#0a1e40}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #e8dcc0}
 .row:last-child{border-bottom:0}
-.row span{color:#94a3b8;font-size:13px;display:block;font-weight:700}
+.row span{color:#a08c5f;font-size:13px;display:block;font-weight:700}
 .page{display:none}.page.active{display:block;animation:fade .35s}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
 nav{position:fixed;bottom:12px;right:12px;left:12px;max-width:496px;margin:auto;
-background:#102a56;display:none;justify-content:space-around;padding:10px 4px;
-border-radius:24px;box-shadow:0 14px 32px #102a5666;z-index:6}
-nav button{background:none;color:#93c5fd;width:auto;margin:0;padding:6px 9px;
+background:linear-gradient(135deg,#0a1e40,#102a56);display:none;justify-content:space-around;
+padding:10px 4px;border-radius:24px;border:1.5px solid #b08d57;
+box-shadow:0 14px 32px #102a5666;z-index:6}
+nav button{background:none;color:#c9d6ec;width:auto;margin:0;padding:6px 9px;
 font-size:12px;box-shadow:none;border-radius:16px}
-nav button.active{color:#102a56;background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+nav button.active{color:#0a1e40;background:linear-gradient(135deg,#e8c87a,#b08d57)}
 nav i{display:block;font-style:normal;font-size:21px}
-.join{display:block;text-align:center;color:#fff;padding:14px;border-radius:16px;
+.join{display:block;text-align:center;color:#0a1e40;padding:14px;border-radius:16px;
 text-decoration:none;font-weight:800;margin-top:12px;
-background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 8px 20px #22c55e44}
-.watch{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 8px 20px #ef444444}
-.logout{background:none;color:#94a3b8;box-shadow:none}
-.green{color:#16a34a}.red{color:#dc2626}
+background:linear-gradient(135deg,#e8c87a,#b08d57);box-shadow:0 8px 20px #b08d5744}
+.watch{background:linear-gradient(135deg,#1d3f73,#102a56);color:#e8c87a;
+box-shadow:0 8px 20px #102a5644}
+.logout{background:none;color:#a08c5f;box-shadow:none}
+.green{color:#15803d}.red{color:#b91c1c}
 </style></head><body><div class="wrap">
 <div id="loginBox"><div class="emblem big">م</div>
-<h2>مدارس المصطفى الخاصة</h2><p class="sub">🌟 بوابة ولي الأمر 🌟</p>
+<h2>مدارس المصطفى الخاصة</h2><p class="sub">✦ بوابة ولي الأمر ✦</p>
 <div class="card">
 <input id="codeInput" placeholder="الكود السري" inputmode="numeric">
-<button onclick="doLogin()">دخول 🚀</button><p id="msg"></p>
+<button onclick="doLogin()">دخول</button><p id="msg"></p>
 </div></div>
 <div id="app">
 <div class="top"><div class="emblem">م</div>
@@ -88,7 +91,7 @@ background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 8px 20px #22c55e
 <button onclick="go(3)"><i>💰</i>الأقساط</button>
 <button onclick="go(4)"><i>✉️</i>الإشعارات</button>
 </nav>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 firebase.initializeApp({
