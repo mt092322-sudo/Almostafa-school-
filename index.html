@@ -7,69 +7,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:"Tajawal",sans-serif}
-body{margin:0;color:#102a56;padding-bottom:96px;min-height:100vh;
-background:linear-gradient(180deg,#fdf6e3 0,#f7ecd2 40%,#f4f6f9 100%)}
-.wm{position:fixed;top:50%;right:50%;transform:translate(50%,-50%);
-width:min(92vw,480px);opacity:.10;pointer-events:none;
-mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
+body{margin:0;color:#102a56;padding-bottom:96px;min-height:100vh;background:linear-gradient(180deg,#fdf6e3,#f7ecd2 40%,#f4f6f9)}
+.wm{position:fixed;top:50%;right:50%;transform:translate(50%,-50%);width:min(92vw,480px);opacity:.10;pointer-events:none;mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
 .wrap{max-width:520px;margin:auto;padding:18px;position:relative}
-.logo{width:58px;height:58px;object-fit:contain;flex-shrink:0;
-mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
-.big{width:200px;height:200px;display:block;margin:10px auto 2px;
-animation:float 2.6s ease-in-out infinite}
+.logo{width:58px;height:58px;object-fit:contain;flex-shrink:0;mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
+.big{width:200px;height:200px;display:block;margin:10px auto 2px;animation:float 2.6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 h2{text-align:center;margin:10px 0 4px;font-weight:900;font-size:27px;color:#0a1e40}
 .sub{text-align:center;color:#b08d57;margin:0 0 6px;font-weight:800}
-.motto{text-align:center;margin:0 auto 20px;width:fit-content;
-padding:8px 22px;border-radius:999px;font-weight:900;font-size:16px;
-color:#e8c87a;background:linear-gradient(135deg,#0a1e40,#1d3f73);
-border:1.5px solid #b08d57;box-shadow:0 8px 20px #102a5544}
+.motto{text-align:center;margin:0 auto 20px;width:fit-content;padding:8px 22px;border-radius:999px;font-weight:900;color:#e8c87a;background:linear-gradient(135deg,#0a1e40,#1d3f73);border:1.5px solid #b08d57}
 .motto span{color:#fff}
-.card{background:#ffffffd9;border-radius:24px;padding:18px;margin:12px 0;
-box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
+.card{background:#ffffffd9;border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
 input,button{width:100%;padding:15px;margin:7px 0;border-radius:16px;font-size:16px;font-family:inherit}
-input{border:2px solid #d9c48f;background:#fdf6e3;text-align:center;
-font-size:24px;letter-spacing:8px;font-weight:800;color:#102a56}
-button{border:0;font-weight:800;cursor:pointer;color:#0a1e40;
-background:linear-gradient(135deg,#e8c87a,#b08d57);box-shadow:0 8px 20px #b08d5744}
+input{border:2px solid #d9c48f;background:#fdf6e3;text-align:center;font-size:24px;letter-spacing:8px;font-weight:800;color:#102a56}
+button{border:0;font-weight:800;cursor:pointer;color:#0a1e40;background:linear-gradient(135deg,#e8c87a,#b08d57)}
 #msg{color:#b91c1c;text-align:center;min-height:22px;font-weight:700}
 #app{display:none}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .top b{font-size:18px;color:#0a1e40}
 .top span{color:#b08d57;font-size:13px;display:block;font-weight:800}
-.hero{color:#fff;border-radius:28px;padding:24px;margin:14px 0;position:relative;overflow:hidden;
-background:linear-gradient(135deg,#0a1e40,#102a56 55%,#1d3f73);
-border:2px solid #b08d57;box-shadow:0 14px 32px #102a5555}
+.hero{color:#fff;border-radius:28px;padding:24px;margin:14px 0;background:linear-gradient(135deg,#0a1e40,#102a56 55%,#1d3f73);border:2px solid #b08d57}
 .hero p{margin:0;color:#e8c87a;font-weight:700}.hero b{font-size:23px;font-weight:900}
 .sec{font-weight:900;margin:22px 2px 4px;font-size:18px;color:#0a1e40}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #e8dcc0}
 .row span{color:#a08c5f;font-size:13px;display:block;font-weight:700}
-.num{flex:0 0 34px;height:34px;border-radius:50%;display:flex;
-align-items:center;justify-content:center;font-weight:900;color:#0a1e40;
-background:linear-gradient(135deg,#e8c87a,#b08d57);margin-left:10px}
-.badge{padding:8px 16px;border-radius:999px;font-weight:900;color:#e8c87a;
-background:linear-gradient(135deg,#0a1e40,#1d3f73);border:1.5px solid #b08d57}
+.num{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#0a1e40;background:linear-gradient(135deg,#e8c87a,#b08d57);margin-left:10px}
+.badge{padding:8px 16px;border-radius:999px;font-weight:900;color:#e8c87a;background:linear-gradient(135deg,#0a1e40,#1d3f73);border:1.5px solid #b08d57}
 .page{display:none}.page.active{display:block}
-nav{position:fixed;bottom:12px;right:12px;left:12px;max-width:496px;margin:auto;
-background:linear-gradient(135deg,#0a1e40,#102a56);display:none;justify-content:space-around;
-padding:10px 4px;border-radius:24px;border:1.5px solid #b08d57;z-index:6}
-nav button{background:none;color:#c9d6ec;width:auto;margin:0;padding:6px 9px;
-font-size:12px;box-shadow:none;border-radius:16px}
+nav{position:fixed;bottom:12px;right:12px;left:12px;max-width:496px;margin:auto;background:linear-gradient(135deg,#0a1e40,#102a56);display:none;justify-content:space-around;padding:10px 4px;border-radius:24px;border:1.5px solid #b08d57;z-index:6}
+nav button{background:none;color:#c9d6ec;width:auto;margin:0;padding:6px 9px;font-size:12px;border-radius:16px}
 nav button.active{color:#0a1e40;background:linear-gradient(135deg,#e8c87a,#b08d57)}
 nav i{display:block;font-style:normal;font-size:21px}
-.join{display:block;text-align:center;color:#0a1e40;padding:14px;border-radius:16px;
-text-decoration:none;font-weight:800;margin-top:12px;
-background:linear-gradient(135deg,#e8c87a,#b08d57)}
+.join{display:block;text-align:center;color:#0a1e40;padding:14px;border-radius:16px;text-decoration:none;font-weight:800;margin-top:12px;background:linear-gradient(135deg,#e8c87a,#b08d57)}
 .watch{background:linear-gradient(135deg,#1d3f73,#102a56);color:#e8c87a}
-.logout{background:none;color:#a08c5f;box-shadow:none}
+.logout{background:none;color:#a08c5f}
 .green{color:#15803d}.red{color:#b91c1c}
-#player,#viewer{position:fixed;inset:0;background:#0a1e40f2;display:none;
-z-index:20;padding:18px;flex-direction:column;justify-content:center}
+#player,#viewer{position:fixed;inset:0;background:#0a1e40f2;display:none;z-index:20;padding:18px;flex-direction:column;justify-content:center}
 #player b,#viewer b{color:#e8c87a;text-align:center;margin-bottom:12px;font-size:18px}
-#player iframe{width:100%;max-width:560px;margin:auto;aspect-ratio:16/9;
-border:2px solid #b08d57;border-radius:18px;background:#000}
-#viewer img{width:100%;max-width:560px;margin:auto;max-height:68vh;
-object-fit:contain;border:2px solid #b08d57;border-radius:18px;background:#fff}
+#player iframe{width:100%;max-width:560px;margin:auto;aspect-ratio:16/9;border:2px solid #b08d57;border-radius:18px;background:#000}
+#viewer img{width:100%;max-width:560px;margin:auto;max-height:68vh;object-fit:contain;border:2px solid #b08d57;border-radius:18px;background:#fff}
 #viewer p{color:#c9d6ec;text-align:center;margin:10px 0 0;font-weight:700}
 .nav2{display:flex;gap:10px;max-width:560px;margin:0 auto;width:100%}
 .nav2 button{flex:1}
@@ -112,8 +88,7 @@ object-fit:contain;border:2px solid #b08d57;border-radius:18px;background:#fff}
 <button onclick="go(4)"><i>✉️</i>الإشعارات</button>
 </nav>
 <div id="player"><b id="playerTitle"></b>
-<iframe id="playerFrame" allowfullscreen
-allow="autoplay;encrypted-media;picture-in-picture"></iframe>
+<iframe id="playerFrame" allowfullscreen allow="autoplay;encrypted-media;picture-in-picture"></iframe>
 <button onclick="closePlayer()">إغلاق ✕</button></div>
 <div id="viewer"><b id="viewerTitle"></b>
 <img id="viewerImg" alt="الإجابة النموذجية">
@@ -179,9 +154,14 @@ el("viewerCount").textContent="جاري التحميل...";
 el("viewer").style.display="flex";
 db.collection("worksheets").doc(id).collection("images").get()
 .then(function(snap){
-var list=[];snap.forEach(function(d){list.push({n:parseInt(d.id),data:[STRIPPED]
+var list=[];
+snap.forEach(function(d){
+var img=d.data();
+list.push({n:parseInt(d.id),src:img["data"]});
+});
 list.sort(function(a,b){return a.n-b.n;});
-viewImgs=list.map(function(x){return x.data;});viewIdx=0;
+viewImgs=list.map(function(x){return x.src;});
+viewIdx=0;
 if(viewImgs.length){showImg();}
 else{el("viewerCount").textContent="ما في صور مرفقة";}
 }).catch(function(){el("viewerCount").textContent="حصلت مشكلة";});}
