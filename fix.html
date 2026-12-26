@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:sans-serif;padding:20px">
+<h3>تصحيح اسم</h3>
+<input id="e" placeholder="إيميل المدير" style="width:100%;padding:14px;margin:6px 0">
+<input id="p" placeholder="كلمة السر" type="password" style="width:100%;padding:14px;margin:6px 0">
+<button onclick="run()" style="width:100%;padding:16px;font-size:18px">تصحيح</button>
+<p id="m"></p>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",authDomain:"almostafa-school-8f7a5.firebaseapp.com",projectId:"almostafa-school-8f7a5",appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
+var db=firebase.firestore();
+function run(){var m=document.getElementById("m");m.textContent="جاري...";
+firebase.auth().signInWithEmailAndPassword(document.getElementById("e").value.trim(),document.getElementById("p").value.trim())
+.then(function(){return db.collection("students").where("name","==","محمد يسار").get();})
+.then(function(snap){if(snap.empty){m.textContent="ما لقيت الاسم";return;}
+var ps=[];snap.forEach(function(d){ps.push(d.ref.update({name:"محمد ياسر"}));});
+return Promise.all(ps).then(function(){m.textContent="تم التصحيح ✓";});})
+.catch(function(e){m.textContent="خطأ: "+e.message;});}
+</script></body></html>
