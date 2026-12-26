@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوراق العمل - مدارس المصطفى</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:"Tajawal",sans-serif}
+body{margin:0;color:#102a56;min-height:100vh;
+background:linear-gradient(180deg,#fdf6e3,#f7ecd2 40%,#f4f6f9)}
+.wm{position:fixed;top:50%;right:50%;transform:translate(50%,-50%);
+width:min(92vw,480px);opacity:.10;pointer-events:none;
+mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
+.wrap{max-width:520px;margin:auto;padding:18px;position:relative}
+.logo{width:110px;height:110px;object-fit:contain;display:block;margin:6px auto 0;
+mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
+h2{text-align:center;margin:6px 0 4px;font-weight:900;color:#0a1e40}
+.motto{text-align:center;margin:0 auto 18px;width:fit-content;
+padding:7px 20px;border-radius:999px;font-weight:900;color:#e8c87a;
+background:linear-gradient(135deg,#0a1e40,#1d3f73);border:1.5px solid #b08d57}
+.motto span{color:#fff}
+.card{background:#ffffffd9;border-radius:24px;padding:18px;margin:12px 0;
+box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
+label{font-weight:800;color:#a08c5f;font-size:14px}
+select,input,button{width:100%;padding:14px;margin:6px 0 12px;
+border-radius:16px;font-size:16px;font-family:inherit}
+select,input{border:2px solid #d9c48f;background:#fdf6e3;color:#102a56;font-weight:700}
+select:focus,input:focus{outline:none;border-color:#b08d57;background:#fff}
+button{border:0;font-weight:800;cursor:pointer;color:#0a1e40;
+background:linear-gradient(135deg,#e8c87a,#b08d57);box-shadow:0 8px 20px #b08d5744}
+#thumbs{display:flex;gap:8px;flex-wrap:wrap}
+#thumbs img{width:76px;height:96px;object-fit:cover;border-radius:12px;
+border:2px solid #b08d57}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;
+border-bottom:1px dashed #e8dcc0}
+.row b{flex:1}.row input{width:90px;margin:0;text-align:center}
+#msg{text-align:center;font-weight:800;min-height:24px}
+</style></head><body>
+<img class="wm" src="Logo.jpg" alt="">
+<div class="wrap">
+<img class="logo" src="Logo.jpg" alt="">
+<h2>📝 ورقة عمل جديدة</h2>
+<p class="motto"><span>انضباط</span> ✦ <span>دقة</span> ✦ <span>تميز</span></p>
+<div class="card">
+<label>الصف</label>
+<select id="cls" onchange="loadStudents()">
+<option value="6">الصف السادس</option>
+<option value="9">الثالث متوسط</option>
+</select>
+<label>المادة</label><select id="subject"></select>
+<label>عنوان ورقة العمل</label>
+<input id="title" placeholder="مثال: ورقة عمل الكسور">
+<label>التاريخ</label><input type="date" id="date">
+<label>الدرجة الكلية</label>
+<input type="number" id="total" value="10">
+<label>صور الإجابة النموذجية (لحدي 6)</label>
+<input type="file" id="files" accept="image/*" multiple onchange="pickImages()">
+<div id="thumbs"></div>
+</div>
+<div class="card"><label>درجات الطلاب</label>
+<div id="students"></div>
+<button onclick="saveSheet()">حفظ ورقة العمل ✓</button>
+<p id="msg"></p></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyC5Pk6tk2OMl-TkGauAq4sCNfY9hoPoNxk",
+authDomain:"almostafa-school-8f7a5.firebaseapp.com",
+projectId:"almostafa-school-8f7a5",
+appId:"1:443745387511:web:e9669962e5d1753a77a4f2"});
+var db=firebase.firestore(),images=[];
+var subjects=["القرآن الكريم","التربية الإسلامية","اللغة العربية","اللغة الإنجليزية",
+"الرياضيات","العلوم","الجغرافيا","التاريخ","الحاسوب","التربية الفنية"];
+function el(id){return document.getElementById(id);}
+subjects.forEach(function(x){var o=document.createElement("option");
+o.textContent=x;el("subject").appendChild(o);});
+el("date").value=new Date().toISOString().slice(0,10);
+function loadStudents(){
+el("students").innerHTML="جاري التحميل...";
+db.collection("students").where("cls","==",parseInt(el("cls").value)).get()
+.then(function(snap){
+el("students").innerHTML="";
+var list=[];snap.forEach(function(d){list.push({id:d.id,name:d.data().name});});
+list.sort(function(a,b){return a.name<b.name?-1:1;});
+if(!list.length){el("students").textContent="ما في طلاب في الصف ده";return;}
+list.forEach(function(s){
+var r=document.createElement("div");r.className="row";
+var b=document.createElement("b");b.textContent=s.name;
+var i=document.createElement("input");i.type="number";
+i.className="score";i.dataset.id=s.id;i.placeholder="-";
+r.appendChild(b);r.appendChild(i);el("students").appendChild(r);});
+}).catch(function(){el("students").textContent="حصلت مشكلة";});}
+function compress(file,cb){
+var img=new Image(),url=URL.createObjectURL(file);
+img.onload=function(){
+var scale=Math.min(1,1000/img.width);
+var c=document.createElement("canvas");
+c.width=img.width*scale;c.height=img.height*scale;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+URL.revokeObjectURL(url);
+cb(c.toDataURL("image/jpeg",0.72));};
+img.src=url;}
+function pickImages(){
+var files=el("files").files;images=[];el("thumbs").innerHTML="";
+if(files.length>6){el("msg").textContent="الحد الأقصى 6 صور";return;}
+el("msg").textContent="جاري تجهيز الصور...";
+var done=0;
+for(var i=0;i<files.length;i++){(function(idx){
+compress(files[idx],function(data){
+images[idx]=data;
+var t=document.createElement("img");t.src=data;
+el("thumbs").appendChild(t);
+if(++done===files.length){el("msg").textContent="اتجهزت "+done+" صورة ✓";}
+});})(i);}}
+function saveSheet(){
+if(!el("title").value.trim()){el("msg").textContent="اكتب عنوان ورقة العمل";return;}
+if(!images.length){el("msg").textContent="أرفق صورة الإجابة النموذجية";return;}
+var scores={},inputs=document.querySelectorAll(".score");
+inputs.forEach(function(i){if(i.value!==""){scores[i.dataset.id]=i.value;}});
+el("msg").textContent="جاري الحفظ...";
+db.collection("worksheets").add({
+cls:parseInt(el("cls").value),subject:el("subject").value,
+title:el("title").value.trim(),date:el("date").value,
+total:el("total").value,scores:scores,time:Date.now()
+}).then(function(ref){
+var chain=Promise.resolve();
+images.forEach(function(data,i){
+chain=chain.then(function(){
+return ref.collection("images").doc(String(i)).set({data:data});});});
+return chain;
+}).then(function(){
+el("msg").textContent="اتحفظت ورقة العمل ✓";
+el("title").value="";images=[];el("thumbs").innerHTML="";el("files").value="";
+}).catch(function(){el("msg").textContent="حصلت مشكلة، جرب تاني";});}
+loadStudents();
+</script>
+</body>
+</html>
