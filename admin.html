@@ -4,62 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة المدير</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:"Tajawal",sans-serif}
-body{margin:0;background:#f4f6f9;color:#102a56;padding-bottom:86px}
+body{margin:0;color:#102a56;padding-bottom:96px;min-height:100vh;background:linear-gradient(180deg,#fdf6e3,#f7ecd2 40%,#f4f6f9)}
 .wrap{max-width:520px;margin:auto;padding:18px}
-.emblem{width:52px;height:52px;border-radius:50%;background:#102a56;color:#d9b878;border:3px solid #b08d57;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0}
-.big{width:118px;height:118px;font-size:56px;margin:16px auto}
-h2{text-align:center;margin:10px 0 4px}
-.sub{text-align:center;color:#8a94a6;margin:0 0 20px}
-.card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 22px #102a5610}
-input,select,textarea,button{width:100%;padding:14px;margin:7px 0;border-radius:14px;font-size:16px;font-family:inherit}
-input,select,textarea{border:1.5px solid #dde3ec;background:#fbfcfe}
-button{background:#102a56;color:#fff;border:0;font-weight:700;cursor:pointer}
-#msg{color:#dc5050;text-align:center;min-height:22px}
+.logo{width:58px;height:58px;object-fit:contain;flex-shrink:0;mix-blend-mode:multiply;filter:brightness(1.25) contrast(1.15)}
+.big{width:170px;height:170px;display:block;margin:10px auto 2px}
+h2{text-align:center;margin:10px 0 4px;font-weight:900;font-size:27px;color:#0a1e40}
+.sub{text-align:center;color:#b08d57;margin:0 0 20px;font-weight:800}
+.card{background:#ffffffd9;border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 10px 28px #102a5618;border:1px solid #e8dcc0}
+input,select,textarea,button{width:100%;padding:15px;margin:7px 0;border-radius:16px;font-size:16px;font-family:inherit}
+input,select,textarea{border:2px solid #d9c48f;background:#fdf6e3;color:#102a56}
+button{border:0;font-weight:800;cursor:pointer;color:#0a1e40;background:linear-gradient(135deg,#e8c87a,#b08d57)}
+#msg{color:#b91c1c;text-align:center;min-height:22px;font-weight:700}
 #app{display:none}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.top span{color:#b08d57;font-size:13px;display:block}
-.hero{background:#102a56;color:#fff;border-radius:22px;padding:22px;margin:14px 0}
-.hero p{margin:0;color:#c6d2e6}
-.hero b{font-size:22px}
+.top b{font-size:18px;color:#0a1e40}
+.top span{color:#b08d57;font-size:13px;display:block;font-weight:800}
+.hero{color:#fff;border-radius:28px;padding:24px;margin:14px 0;background:linear-gradient(135deg,#0a1e40,#102a56 55%,#1d3f73);border:2px solid #b08d57}
+.hero p{margin:0;color:#e8c87a;font-weight:700}
+.hero b{font-size:23px;font-weight:900}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#fff;border-radius:16px;padding:15px 4px;text-align:center}
-.stat b{font-size:24px;display:block}
-.stat span{color:#8a94a6;font-size:13px}
-.green{color:#2ea05a}.red{color:#dc5050}
-.sec{font-weight:800;margin:20px 2px 4px;font-size:17px}
+.stat{background:#ffffffd9;border-radius:20px;padding:15px 4px;text-align:center;border:1px solid #e8dcc0;box-shadow:0 10px 28px #102a5618}
+.stat b{font-size:24px;display:block;color:#0a1e40}
+.stat span{color:#a08c5f;font-size:13px;font-weight:700}
+.green{color:#15803d}.red{color:#b91c1c}
+.sec{font-weight:900;margin:22px 2px 4px;font-size:18px;color:#0a1e40}
 .classes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.classes button{background:#fff;color:#102a56;border:2px solid #dde3ec}
-.classes button.active{background:#102a56;color:#fff}
-.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #eef1f5}
+.classes button{background:#fff;color:#102a56;border:2px solid #d9c48f}
+.classes button.active{color:#e8c87a;background:linear-gradient(135deg,#0a1e40,#1d3f73);border-color:#b08d57}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #e8dcc0}
 .toggle{width:auto;padding:8px 22px;border-radius:99px;margin:0}
-.present{background:#e8f5ee;color:#2ea05a}
-.absent{background:#fdecec;color:#dc5050}
+.present{background:#e8f5ee;color:#15803d}
+.absent{background:#fdecec;color:#b91c1c}
 .grade{width:90px;text-align:center;padding:9px;margin:0}
 .page{display:none}
 .page.active{display:block}
-nav{position:fixed;bottom:0;right:0;left:0;background:#fff;display:none;justify-content:space-around;padding:10px 2px 14px;box-shadow:0 -4px 20px #102a5614;z-index:6}
-nav button{background:none;color:#8a94a6;width:auto;margin:0;padding:6px 7px;font-size:12px}
-nav button.active{color:#102a56;background:#eef2f8}
-nav i{display:block;font-style:normal;font-size:19px}
-#toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(90px);background:#102a56;color:#fff;padding:13px 24px;border-radius:99px;font-weight:700;transition:.4s;z-index:9}
+nav{position:fixed;bottom:12px;right:12px;left:12px;max-width:496px;margin:auto;background:linear-gradient(135deg,#0a1e40,#102a56);display:none;justify-content:space-around;padding:10px 4px;border-radius:24px;border:1.5px solid #b08d57;z-index:6}
+nav button{background:none;color:#c9d6ec;width:auto;margin:0;padding:6px 7px;font-size:12px;border-radius:16px}
+nav button.active{color:#0a1e40;background:linear-gradient(135deg,#e8c87a,#b08d57)}
+nav i{display:block;font-style:normal;font-size:20px}
+#toast{position:fixed;bottom:106px;right:50%;transform:translateX(50%) translateY(90px);background:#0a1e40;color:#e8c87a;border:1.5px solid #b08d57;padding:13px 24px;border-radius:99px;font-weight:800;transition:.4s;z-index:9}
 #toast.show{transform:translateX(50%)}
-.logout{background:none;color:#8a94a6}
-.lessonRow{padding:11px 0;border-bottom:1px solid #eef1f5}
+.logout{background:none;color:#a08c5f}
+.lessonRow{padding:11px 0;border-bottom:1px dashed #e8dcc0}
 .lessonRow:last-child{border:0}
-.lessonRow span{color:#8a94a6;font-size:13px;display:block}
-.del{width:auto;padding:7px 18px;margin:6px 0 0;background:#fdecec;color:#dc5050;font-size:14px}
-label{font-size:14px;color:#8a94a6;display:block;margin-top:8px}
+.lessonRow span{color:#a08c5f;font-size:13px;display:block;font-weight:700}
+.del{width:auto;padding:7px 18px;margin:6px 0 0;background:#fdecec;color:#b91c1c;font-size:14px}
+label{font-size:14px;color:#a08c5f;display:block;margin-top:8px;font-weight:700}
+.refresh{width:auto;padding:8px 18px;margin:0;font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div id="loginBox">
-<div class="emblem big">م</div>
+<img class="logo big" src="Logo.jpg" alt="">
 <h2>مدارس المصطفى الخاصة</h2>
-<p class="sub">لوحة تحكم المدير</p>
+<p class="sub">✦ لوحة تحكم المدير ✦</p>
 <div class="card">
 <input id="phoneInput" placeholder="إيميل المدير" inputmode="email">
 <input id="codeInput" placeholder="كلمة السر" type="password">
@@ -68,7 +70,7 @@ label{font-size:14px;color:#8a94a6;display:block;margin-top:8px}
 </div>
 </div>
 <div id="app">
-<div class="top"><div class="emblem">م</div>
+<div class="top"><img class="logo" src="Logo.jpg" alt="">
 <div><b>مدارس المصطفى الخاصة</b><span>لوحة تحكم المدير</span></div></div>
 <div class="page active" id="page-home">
 <div class="hero"><p id="dateText"></p><b>أهلاً بيك، يومك كيف؟</b></div>
@@ -77,7 +79,12 @@ label{font-size:14px;color:#8a94a6;display:block;margin-top:8px}
 <div class="stat"><b class="green" id="pc">0</b><span>حاضر اليوم</span></div>
 <div class="stat"><b class="red" id="ac">0</b><span>غائب اليوم</span></div>
 </div>
-<div class="sec">بحث سريع عن طالب</div>
+<div class="sec">👀 دخول أولياء الأمور اليوم</div>
+<div class="card">
+<div id="visitsBox"></div>
+<button class="refresh" onclick="loadVisits()">🔄 تحديث</button>
+</div>
+<div class="sec">🔍 بحث سريع عن طالب</div>
 <input id="search" placeholder="اكتب اسم الطالب" oninput="render()">
 <div class="card" id="searchList"></div>
 </div>
@@ -154,12 +161,12 @@ label{font-size:14px;color:#8a94a6;display:block;margin-top:8px}
 </div>
 </div>
 <nav id="nav">
-<button class="active" onclick="go(0)"><i>⌂</i>الرئيسية</button>
-<button onclick="go(1)"><i>✓</i>الحضور</button>
-<button onclick="go(2)"><i>✎</i>الدرجات</button>
-<button onclick="go(3)"><i>▶</i>الحصص</button>
-<button onclick="go(4)"><i>◉</i>الأقساط</button>
-<button onclick="go(5)"><i>✉</i>الإشعارات</button>
+<button class="active" onclick="go(0)"><i>🏠</i>الرئيسية</button>
+<button onclick="go(1)"><i>✅</i>الحضور</button>
+<button onclick="go(2)"><i>🏆</i>الدرجات</button>
+<button onclick="go(3)"><i>📚</i>الحصص</button>
+<button onclick="go(4)"><i>💰</i>الأقساط</button>
+<button onclick="go(5)"><i>✉️</i>الإشعارات</button>
 </nav>
 <div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -192,6 +199,7 @@ function doLogin(){
     el("nav").style.display = "flex";
     loadStudents();
     loadLessonsAdmin();
+    loadVisits();
   })
   .catch(function(){ el("msg").textContent = "الإيميل أو كلمة السر غلط"; });
 }
@@ -205,11 +213,32 @@ function loadStudents(){
     render();
   }).catch(function(){ toast(5); });
 }
+function loadVisits(){
+  var box = el("visitsBox"); box.innerHTML = "";
+  box.appendChild(row("جاري التحميل..."));
+  var day = new Date().toLocaleDateString("en-CA");
+  db.collection("parentVisits").where("day","==",day).get().then(function(snap){
+    box.innerHTML = "";
+    if(snap.empty){ box.appendChild(row("لسه ما في ولي أمر دخل اليوم")); return; }
+    var list = [], seen = {};
+    snap.forEach(function(doc){ var v = doc.data(); list.push(v); seen[v.studentId] = 1; });
+    list.sort(function(a,b){ return (b.time || 0) - (a.time || 0); });
+    box.appendChild(row("عدد مرات الدخول: " + list.length, "أولياء أمور: " + Object.keys(seen).length));
+    list.forEach(function(v){
+      var t = new Date(v.time).toLocaleTimeString("ar",{hour:"numeric",minute:"2-digit"});
+      box.appendChild(row(v.name, className(v.cls) + " • " + t));
+    });
+  }).catch(function(){
+    box.innerHTML = "";
+    box.appendChild(row("حصلت مشكلة في تحميل الدخول"));
+  });
+}
 function byClass(c){ return students.filter(function(s){ return s.cls === c; }); }
 function go(n){
   pages.forEach(function(id,i){ el(id).classList.toggle("active", i === n); });
   var btns = el("nav").children;
   for(var i = 0; i < btns.length; i++){ btns[i].classList.toggle("active", i === n); }
+  if(n === 0){ loadVisits(); }
   window.scrollTo(0,0);
 }
 function pick(n){
