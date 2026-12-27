@@ -1,6 +1,7 @@
 {
   "name": "مدارس المصطفى الخاصة",
   "short_name": "المصطفى",
+  "description": "بوابة ولي الأمر لمتابعة الحضور والحصص والدرجات والأقساط",
   "start_url": "./index.html",
   "display": "standalone",
   "dir": "rtl",
@@ -8,7 +9,7 @@
   "background_color": "#fdf6e3",
   "theme_color": "#0a1e40",
   "icons": [
-    { "src": "Logo.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" },
-    { "src": "Logo.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" }
+    { "src": "icon-192.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "icon-512.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
   ]
 }
