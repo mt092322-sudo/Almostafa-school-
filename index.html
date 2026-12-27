@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدارس المصطفى الخاصة</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1e40">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:"Tajawal",sans-serif}
@@ -255,6 +257,9 @@ if(!list.length){row(box,"ما في إشعارات");row(first,"ما في إشع
 row(first,list[0].text,list[0].date);
 list.forEach(function(n){row(box,n.text,n.date);});
 }).catch(function(){});}
+</script>
+<script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
 </script>
 </body>
 </html>
