@@ -120,6 +120,7 @@ el("msg").textContent="جاري الدخول...";
 db.collection("students").where("code","==",code).get().then(function(snap){
 if(snap.empty){el("msg").textContent="الكود غلط";return;}
 snap.forEach(function(d){me=d.data();me.id=d.id;});
+db.collection("parentVisits").add({studentId:me.id,name:me.name,cls:me.cls,day:new Date().toLocaleDateString("en-CA"),time:Date.now()}).catch(function(){});
 el("loginBox").style.display="none";el("app").style.display="block";
 el("nav").style.display="flex";
 el("who").textContent=me.name+" - "+className(me.cls);
@@ -261,7 +262,7 @@ list.forEach(function(n){row(box,n.text,n.date);});
 <script>
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
 </script>
-  <script data-goatcounter="https://almostafa9.goatcounter.com/count"
+<script data-goatcounter="https://almostafa9.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
