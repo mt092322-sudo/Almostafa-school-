@@ -212,10 +212,32 @@ b.onclick=function(){playLesson(l.title,l.link);};
 c.appendChild(b);}});
 }).catch(function(){});}
 function loadGrades(){var box=el("gradesBox");box.innerHTML="";
+var subjects=[
+["العربي",40],["الإنجليزي",40],["الرياضيات",40],
+["الإسلامية",30],["العلوم",30],["التكنولوجيا",20],
+["التاريخ",30],["الجغرافيا",30],["التقنية",20]];
 db.collection("grades").where("cls","==",me.cls).get().then(function(snap){
-if(snap.empty){row(box,"لسه ما في درجات");return;}
+var found={};
 snap.forEach(function(d){var g=d.data(),rec=g.records||{};
-row(box,g.subject,(rec[me.id]||"-")+" / 50");});
+if(rec[me.id]!==undefined&&rec[me.id]!==""){found[g.subject]=parseFloat(rec[me.id]);}});
+var total=0,count=0;
+subjects.forEach(function(s){
+if(found[s[0]]!==undefined){total+=found[s[0]];count++;}});
+if(count===9){
+var pct=total/280*100;
+var grade=pct>=90?"ممتاز":pct>=75?"جيد جداً":pct>=60?"جيد":pct>=50?"مقبول":"ضعيف";
+var r=document.createElement("div");
+r.style.cssText="text-align:center;color:#fff;border-radius:20px;padding:18px;margin-bottom:8px;background:linear-gradient(135deg,#0a1e40,#1d3f73);border:2px solid #b08d57";
+r.innerHTML="<div style='color:#e8c87a;font-weight:800'>🏆 النتيجة</div>"+
+"<div style='font-size:30px;font-weight:900'>"+total+" / 280</div>"+
+"<div style='font-weight:900;color:#e8c87a'>"+pct.toFixed(1)+"% ✦ "+grade+"</div>";
+box.appendChild(r);
+}else if(count>0){
+row(box,"المجموع حتى الآن: "+total,"لسه في "+(9-count)+" مواد ما اتسجلت درجاتها");
+}
+subjects.forEach(function(s){
+var v=found[s[0]];
+row(box,s[0],(v===undefined?"-":v)+" / "+s[1]);});
 }).catch(function(){row(box,"حصلت مشكلة");});}
 function loadSheets(){var box=el("sheetsBox");box.innerHTML="";
 db.collection("worksheets").where("cls","==",me.cls).get().then(function(snap){
