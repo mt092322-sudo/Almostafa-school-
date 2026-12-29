@@ -106,8 +106,10 @@ label{font-size:14px;color:#a08c5f;display:block;margin-top:8px;font-weight:700}
 </div>
 <div class="sec" id="gradesTitle">درجات الثالث متوسط</div>
 <div class="card">
-<select id="subject" onchange="render()">
-<option>الجغرافيا</option><option>الرياضيات</option><option>العربي</option><option>الإنجليزي</option><option>العلوم</option>
+<select id="subject" onchange="loadGradesAdmin()">
+<option>العربي</option><option>الإنجليزي</option><option>الرياضيات</option>
+<option>الإسلامية</option><option>العلوم</option><option>التكنولوجيا</option>
+<option>التاريخ</option><option>الجغرافيا</option><option>التقنية</option>
 </select>
 <div id="gradeList"></div>
 </div>
@@ -119,7 +121,9 @@ label{font-size:14px;color:#a08c5f;display:block;margin-top:8px;font-weight:700}
 <input id="lessonTitle" placeholder="عنوان الحصة، مثال: درس الكسور">
 <label>المادة</label>
 <select id="lessonSubject">
-<option>الجغرافيا</option><option>الرياضيات</option><option>العربي</option><option>الإنجليزي</option><option>العلوم</option>
+<option>العربي</option><option>الإنجليزي</option><option>الرياضيات</option>
+<option>الإسلامية</option><option>العلوم</option><option>التكنولوجيا</option>
+<option>التاريخ</option><option>الجغرافيا</option><option>التقنية</option>
 </select>
 <label>الصف</label>
 <select id="lessonCls">
@@ -185,6 +189,7 @@ var cls = 9;
 var gcls = 9;
 var att = {};
 var grades = {};
+var subjectMax = {"العربي":40,"الإنجليزي":40,"الرياضيات":40,"الإسلامية":30,"العلوم":30,"التكنولوجيا":20,"التاريخ":30,"الجغرافيا":30,"التقنية":20};
 var pages = ["page-home","page-att","page-grades","page-lessons","page-fees","page-notice"];
 function el(id){ return document.getElementById(id); }
 el("dateText").textContent = new Date().toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long"});
@@ -200,6 +205,7 @@ function doLogin(){
     loadStudents();
     loadLessonsAdmin();
     loadVisits();
+    loadGradesAdmin();
   })
   .catch(function(){ el("msg").textContent = "الإيميل أو كلمة السر غلط"; });
 }
@@ -212,6 +218,16 @@ function loadStudents(){
     snap.forEach(function(doc){ var s = doc.data(); s.id = doc.id; students.push(s); });
     render();
   }).catch(function(){ toast(5); });
+}
+function loadGradesAdmin(){
+  var subject = el("subject").value;
+  db.collection("grades").doc(gcls + "-" + subject).get().then(function(doc){
+    var rec = doc.exists ? (doc.data().records || {}) : {};
+    Object.keys(rec).forEach(function(id){
+      grades[gcls + "-" + subject + "-" + id] = rec[id];
+    });
+    render();
+  }).catch(function(){ render(); });
 }
 function loadVisits(){
   var box = el("visitsBox"); box.innerHTML = "";
@@ -252,7 +268,7 @@ function pickGrades(n){
   el("gbtn6").classList.toggle("active", n === 6);
   el("gbtn9").classList.toggle("active", n === 9);
   el("gradesTitle").textContent = n === 6 ? "درجات الصف السادس" : "درجات الثالث متوسط";
-  render();
+  loadGradesAdmin();
 }
 function row(name, note){
   var r = document.createElement("div"); r.className = "row";
@@ -278,7 +294,7 @@ function render(){
     var key = gcls + "-" + subject + "-" + st.id;
     var gr = row(st.name);
     var inp = document.createElement("input");
-    inp.className = "grade"; inp.placeholder = "/ 50"; inp.inputMode = "numeric";
+    inp.className = "grade"; inp.placeholder = "/ " + subjectMax[subject]; inp.inputMode = "numeric";
     inp.value = grades[key] || "";
     inp.oninput = function(){ grades[key] = inp.value; };
     gr.appendChild(inp); g.appendChild(gr);
